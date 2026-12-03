@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planet X: Тоғызыншы ғаламшар гипотезасы</title>
+<style>
+:root{color-scheme:dark;--bg:#05060f;--card:#0d1126;--line:#1f2750;--tx:#e6e9ff;--mu:#8f98c8;--ac:#6ee7ff;--ac2:#b388ff;--hot:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:4px;align-items:center;padding:10px 14px;background:rgba(5,6,15,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(5,6,15,.9);z-index:21}
+nav b{margin-right:10px;color:var(--ac);letter-spacing:.5px}
+nav a{color:var(--mu);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:14px;transition:.25s}
+nav a:hover{color:var(--tx)}nav a.on{background:linear-gradient(90deg,var(--ac2),var(--ac));color:#04050c;font-weight:600}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:30px 18px 70px}
+.page{display:none}.page.on{display:block;animation:fi .6s ease}
+@keyframes fi{from{opacity:0;transform:translateY(24px) scale(.98);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--ac2),var(--ac),var(--hot));box-shadow:0 0 12px var(--ac)}
+#cg{position:fixed;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(110,231,255,.10),transparent 65%);left:-999px;top:-999px}
+.rv:nth-child(2n){transition-delay:.1s}.rv:nth-child(3n){transition-delay:.2s}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sw 3s infinite}@keyframes sw{60%,100%{transform:translateX(120%)}}
+.planet{animation:fl 5s ease-in-out infinite,spin 40s linear infinite}@keyframes spin{to{filter:hue-rotate(360deg) drop-shadow(0 0 20px #6ee7ff)}}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:.2em 0;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200%}}
+h2{font-size:clamp(24px,4vw,34px);margin:1.2em 0 .4em}h3{color:var(--ac);margin:.2em 0}
+p{color:#c4caf0}.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;transition:.3s}
+.card:hover{border-color:var(--ac2);transform:translateY(-3px);box-shadow:0 10px 30px rgba(120,90,255,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.stat{text-align:center}.stat .n{font-size:38px;font-weight:700;color:var(--ac)}.stat small{color:var(--mu)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(90deg,var(--ac2),var(--ac));color:#04050c;font-weight:700;padding:12px 24px;border-radius:99px;font-size:16px;text-decoration:none;transition:.25s}
+.btn:hover{transform:scale(1.05)}
+canvas.c{width:100%;display:block;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,10,.6)}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:20px}
+.tl .card{position:relative}.tl .card::before{content:"";position:absolute;left:-29px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac);animation:pl 2s infinite}
+@keyframes pl{50%{box-shadow:0 0 22px var(--ac2);background:var(--ac2)}}
+.yr{color:var(--hot);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--ac)}
+.bar{height:16px;border-radius:8px;background:#141a3a;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.hud{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-weight:600}.hud span{color:var(--hot)}
+.float{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-12px)}}
+.planet{width:150px;height:150px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 32% 30%,#9fe8ff,#3b6bd6 50%,#0c1a4d);box-shadow:0 0 60px rgba(110,231,255,.35),inset -20px -20px 40px rgba(0,0,0,.5)}
+footer{position:relative;z-index:1;text-align:center;color:var(--mu);font-size:13px;padding:30px 18px 50px;max-width:1000px;margin:0 auto}
+.cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:18px}.cr small{color:var(--hot);text-transform:uppercase;letter-spacing:2px}.cr a{color:var(--ac);word-break:break-all;text-decoration:none}
+#tr{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:100;background:#02030a;transition:opacity 1s,visibility 1s;cursor:pointer}#intro.out{opacity:0;visibility:hidden}
+#wp{position:absolute;inset:0;width:100%;height:100%}
+#it{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;pointer-events:none}
+#it b{font-size:clamp(40px,10vw,96px);letter-spacing:.3em;color:#fff;text-shadow:0 0 30px var(--ac),0 0 80px var(--ac2);animation:ti 3s ease-out both}
+#it small,#it i{color:var(--ac);letter-spacing:.4em;text-transform:uppercase;font-style:normal;font-size:12px;animation:ti 3s .3s both}
+@keyframes ti{0%{opacity:0;letter-spacing:1em;filter:blur(12px)}60%{opacity:1}100%{opacity:1;filter:none}}
+#fl{position:fixed;inset:0;z-index:35;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(110,231,255,.55),rgba(5,6,15,.92) 70%)}#fl.go{animation:fh .7s}
+@keyframes fh{0%{opacity:0;transform:scale(1.5)}40%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+.page.on h1{animation:sh 6s linear infinite,hr 1.3s cubic-bezier(.2,.8,.2,1)}
+@keyframes hr{from{clip-path:inset(0 100% 0 0);letter-spacing:.25em;opacity:0}to{clip-path:inset(-10% 0 -10% 0);opacity:1}}
+#sk{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:2;background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--ac);padding:10px 18px;border-radius:99px;cursor:pointer;font-size:14px}
+#snd{background:none;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:5px 12px;cursor:pointer;margin-left:auto}
+.btn.alt{background:var(--card);color:var(--ac);border:1px solid var(--ac)}.btn.alt:disabled{cursor:default;transform:none}
+#intro{animation:io 1s 3.5s forwards}@keyframes io{to{opacity:0;visibility:hidden;pointer-events:none}}
+#net{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:99px}
+
+/* ===== serious academic restyle + 3D ===== */
+:root{--bg:#04060d;--card:#0b1020;--line:#1c2547;--tx:#e8ecf8;--mu:#8b94b8;--ac:#8ccfe8;--ac2:#97a6e8;--hot:#ffffff}
+h1,h2,.stat .n,nav b{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+h1{background:linear-gradient(90deg,#f1f4ff,var(--ac));background-size:100%;-webkit-background-clip:text;background-clip:text;animation:none}
+.page.on h1{animation:hr 1.3s cubic-bezier(.2,.8,.2,1)}
+h2{border-left:3px solid var(--ac2);padding-left:12px}
+.btn{background:linear-gradient(90deg,#6f86d6,#7fc4e0);font-weight:600}.btn::after{display:none}
+.btn.alt{background:var(--card)}
+.tl .card::before{animation:none;box-shadow:0 0 8px var(--ac)}
+#cg{opacity:.45}
+.card{border-radius:12px;background:linear-gradient(180deg,#0d1329,#0a0f20)}
+.card:hover{border-color:#34427a;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.rv{transform:perspective(900px) translateY(28px) rotateX(-9deg);transform-origin:50% 100%}.rv.in{transform:none}
+th{text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.v3{position:relative;height:clamp(300px,52vw,480px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0c1228,#03050c);touch-action:pan-y;cursor:grab}.v3:active{cursor:grabbing}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tb .btn{padding:7px 14px;font-size:13px}
+#pn{position:fixed;left:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;font:12px/1 ui-monospace,Menlo,monospace;color:var(--mu);letter-spacing:.15em}
+
+#pm,#lg{background:none;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:5px 12px;cursor:pointer;margin-left:6px;font:inherit;font-size:13px}#lg option{background:#0b1020}
+.pres nav{display:none}.pres{font-size:18px}
+#pt{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;font:12px/1 ui-monospace,Menlo,monospace;color:var(--hot);letter-spacing:.15em;display:none}.pres #pt{display:block}
+#nt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom,0px));z-index:26;max-width:min(760px,92vw);background:rgba(8,12,28,.94);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px;display:none}.pres.notes #nt{display:block}
+.tag{display:inline-block;min-width:92px;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin:4px 8px 4px 0}.tag.a{color:#8fe3b0;border-color:#2c6b4a}.tag.m{color:var(--ac2);border-color:#3a4784}.tag.u{color:var(--hot);border-color:#7a5530}
+
+#it b{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 24px rgba(255,255,255,.45)}
+abbr.g{text-decoration:none;border-bottom:1px dotted var(--ac);cursor:help;position:relative}
+abbr.g:hover::after,abbr.g:focus::after{content:attr(data-g);position:absolute;left:0;bottom:130%;width:max-content;max-width:260px;background:#0b1020;border:1px solid var(--line);padding:8px 10px;border-radius:8px;font-size:12px;font-weight:400;font-style:normal;color:var(--tx);z-index:30;line-height:1.45}
+.fut{opacity:.22!important;filter:grayscale(1)}.now{border-color:var(--ac)!important}
+.qa details{border-bottom:1px solid var(--line);padding:10px 0}.qa summary{cursor:pointer;font-weight:600}.qa details p{margin:8px 0 0}
+#ts{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(8,12,28,.95);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;display:none;max-width:90vw}
+#tts,#pdf{background:none;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:5px 10px;cursor:pointer;margin-left:6px;font-size:13px}
+@media(max-width:700px){nav{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}nav a,nav button,nav select{flex:none}.card:has(table){overflow-x:auto}table{font-size:13px}.stat .n{font-size:30px}.v3{height:min(86vw,420px)}#nt{font-size:13px}.tb .btn{padding:9px 14px}}
+@media print{nav,#bg,#intro,#tr,#cg,#pn,#pt,#nt,#ts,.v3,.tb,canvas,.btn,footer,#gmodes,.hud,input,select{display:none!important}body{background:#fff!important}*{color:#111!important;background:none!important;text-shadow:none!important;box-shadow:none!important;-webkit-text-fill-color:#111!important}.page{display:block!important;opacity:1!important;break-before:page}.rv,.fut{opacity:1!important;transform:none!important;filter:none!important}.card{border:1px solid #bbb!important;break-inside:avoid}.mu{color:#555!important}}
+
+#a11p{position:fixed;top:60px;right:12px;z-index:70;background:#0b1020;border:1px solid var(--line);border-radius:12px;padding:12px;max-width:min(380px,92vw);display:none}
+#a11,#pst{background:none;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:5px 10px;cursor:pointer;margin-left:6px;font-size:13px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+html.fs1 .page{zoom:1.15}html.fs2 .page{zoom:1.3}
+html.hc{--mu:#d0d7f5;--line:#6f86d6;--tx:#fff}html.hc .card{border-color:#8aa0ff}
+html.lt{--bg:#f4f6fb;--card:#fff;--line:#c9d0e6;--tx:#111827;--mu:#4b5575;--ac:#1d5f8a;--ac2:#3a4fb0;--hot:#ffffff}
+html.lt body{background:#f4f6fb;color:#111827}html.lt #bg,html.lt #cg,html.lt #tr{display:none}
+html.lt h1{background:none;-webkit-text-fill-color:#111827;color:#111827}html.lt .card{background:#fff}html.lt nav{background:rgba(255,255,255,.94)}
+html.lt #a11p,html.lt #nt,html.lt #ts,html.lt abbr.g:hover::after{background:#fff;color:#111827}
+html.rm *{animation:none!important;transition:none!important}html.rm #bg,html.rm #cg,html.rm #tr,html.rm #intro{display:none}
+#ar{position:fixed;inset:0;z-index:60;background:#000;display:none}#ar video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#narv{position:absolute;inset:0;touch-action:none}
+#narx{position:absolute;top:14px;right:14px;z-index:2}#narm{position:absolute;left:14px;bottom:14px;z-index:2;color:#fff;font-size:13px;max-width:80vw}
+#poster{position:fixed;inset:0;z-index:90;background:#e9ecf5;overflow:auto;display:none;padding:20px}
+.pz{max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#111;padding:14mm;box-shadow:0 8px 40px rgba(0,0,0,.4);font-family:Georgia,serif}
+.pz h1{font-size:64px;margin:0;-webkit-text-fill-color:#111;background:none;color:#111;animation:none}.pz .ps{font-size:22px;margin:0 0 6px;color:#333}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.pg>div{border:1px solid #ccc;padding:12px;border-radius:8px}.pg b{display:block;font-size:26px;color:#111}.pg span{font-size:13px;color:#555}
+.pq{display:flex;gap:18px;align-items:center;margin-top:20px}.pq input{width:100%;padding:6px;border:1px solid #bbb;color:#111;background:#fff}.pz p{color:#222}
+.vbr{display:flex;align-items:center;gap:8px;margin:4px 0}.vbr span{width:92px;font-size:13px}.vbr i{display:block;height:12px;border-radius:6px;min-width:2px;transition:width .4s}.vbr em{font-style:normal;font-size:13px;color:var(--mu)}
+.bdg{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;opacity:.4;filter:grayscale(1)}.bdg.on{opacity:1;filter:none;border-color:var(--ac)}
+.rf{margin:8px 0;font-size:14px}.rf a{color:var(--ac)}
+@media print{body.poster>*:not(#poster){display:none!important}#poster{display:block!important;position:static;padding:0;background:#fff}.pz{box-shadow:none;padding:0;min-height:0}.nop{display:none!important}@page{size:A4;margin:12mm}}
+
+/* ===== own look: flat, quiet, no glow ===== */
+#intro{display:none!important}
+:root{--bg:#050505;--card:#0d0d0d;--line:#333;--tx:#f2f2f2;--mu:#a6a6a6;--ac:#fff;--ac2:#e0e0e0;--hot:#bdbdbd}
+html.lt{--ac:#000;--ac2:#222;--hot:#444}
+body{font:16px/1.7 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tx);background:var(--bg)}
+::selection{background:var(--ac);color:#111}
+p,li,td,summary,label,.sl,.sl span{color:var(--tx)}
+.mu,small{color:var(--mu)}
+a{color:var(--ac2)}
+.page>p,.card p{max-width:70ch}
+#cg,#fl,#tr{display:none!important}
+.float,.planet{animation:none!important}
+.page.on{animation:pgin .25s ease-out}@keyframes pgin{from{opacity:0}to{opacity:1}}
+#pg{height:2px;background:var(--ac);box-shadow:none}
+/* nav */
+nav{background:var(--bg);backdrop-filter:none;gap:2px;border-bottom:1px solid var(--line)}
+nav b{font-family:Georgia,"Times New Roman",serif;font-size:17px;letter-spacing:0;color:var(--tx);margin-right:14px}
+nav a{border-radius:0;padding:8px 10px;color:var(--mu);border-bottom:2px solid transparent;transition:none}
+nav a:hover{color:var(--tx)}
+nav a.on{background:none;color:var(--tx);font-weight:600;border-bottom-color:var(--ac)}
+#snd,#lg,#pm,#tts,#pdf,#a11,#pst,#ncm,#nkh{border-radius:3px;font-size:13px;padding:5px 9px;margin-left:6px;background:none;border:1px solid var(--line);color:var(--tx);cursor:pointer;font-family:inherit}
+#snd{margin-left:auto}
+#snd:hover,#pm:hover,#tts:hover,#pdf:hover,#a11:hover,#pst:hover,#nkh:hover{border-color:var(--ac)}
+/* type */
+h1,h2,h3,.stat .n{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+h1{background:none;-webkit-text-fill-color:currentColor;color:var(--tx);animation:none;letter-spacing:0;font-size:clamp(32px,5vw,54px);line-height:1.15}
+.page.on h1{animation:none}
+h2{border:0;border-bottom:1px solid var(--line);padding:0 0 8px;margin:2em 0 .7em;color:var(--tx);font-size:clamp(22px,3.4vw,28px)}
+h3{color:var(--ac2);font-size:1.05rem;margin:.2em 0 .3em}
+html.lt h2{color:var(--tx)}
+/* blocks */
+.rv,.rv.in{opacity:1;transform:none;transition:none}
+.card{background:transparent;border:1px solid var(--line);border-radius:4px;padding:16px 18px;transition:none}
+.card:hover{border-color:var(--line);transform:none;box-shadow:none}
+.grid>.card{border:0;border-top:1px solid var(--ac);border-radius:0;padding:12px 2px 4px}
+.stat{text-align:left}.stat .n{font-size:34px;color:var(--ac)}
+.tl{border-left:1px solid var(--line);margin-left:6px;padding-left:22px}
+.tl .card::before{left:-27px;top:20px;width:9px;height:9px;border-radius:0;background:var(--ac);box-shadow:none;animation:none}
+.fut{opacity:.35!important}.now{border-color:var(--ac)!important}
+th{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--ac2)}
+.tag{text-transform:none;letter-spacing:0;border-radius:3px}
+.cr small{text-transform:none;letter-spacing:0;color:var(--mu)}
+canvas.c,.v3{border-radius:4px;background:#070a12}
+.bar{height:12px;border-radius:2px}.vbr i{border-radius:2px}.bdg{border-radius:3px}
+#net{border-radius:3px}
+/* buttons */
+.btn{background:var(--ac);color:#000;border:1px solid var(--ac);border-radius:3px;font-weight:600;font-size:15px;padding:9px 18px;transition:none}
+.btn:hover{transform:none;filter:brightness(1.1)}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.alt:hover{border-color:var(--ac)}
+html.lt .btn{color:#fff}html.lt .btn.alt{color:#111827}
+.tb .btn{padding:7px 14px;font-size:13px}
+input[type=range]{accent-color:var(--ac)}
+.ta{width:100%;padding:8px;background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:3px;font:inherit}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:28px 0 8px}
+.hero-p{text-align:center}.hero .cta{margin-top:20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-p{order:-1}}
+/* intro */
+#it b{text-shadow:none;animation:none;letter-spacing:.1em;font-family:Georgia,serif;font-weight:600}
+#it small,#it i{animation:none;text-transform:none;letter-spacing:.04em;font-size:15px;color:var(--mu)}
+#sk{border-radius:3px;background:none;border-color:var(--line)}
+#pn,#pt{letter-spacing:0;color:var(--mu)}
+/* overlays */
+.tcap{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(10,14,24,.88);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:14px;color:#fff;pointer-events:none;z-index:3}
+.v3:focus-visible{outline:2px solid var(--ac)}
+#nkb,#nrep{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}
+#nkb>div,#nrep>div{background:#0f1523;border:1px solid var(--line);border-radius:4px;padding:18px 22px;max-width:min(520px,94vw);color:#fff}
+#nkb p{margin:6px 0}
+#nao{white-space:pre-wrap;margin-top:10px}
+.sortable th{cursor:pointer}.sortable tr.sel td{background:rgba(255,255,255,.14)}.sortable tbody tr,.sortable tr+tr{cursor:pointer}
+nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+</style></head><body>
+<canvas id="bg"></canvas><div id="pg"></div><div id="cg"></div><div id="fl"></div><canvas id="tr"></canvas><div id="pn"></div><div id="intro"><canvas id="wp"></canvas><button data-t="0" id="sk">Өткізіп жіберу ›</button><div id="it"><small data-t="1">Күн жүйесінің шетіне саяхат</small><b>PLANET X</b><i data-t="2">басу арқылы өткізіп жіберу</i></div></div>
+<nav><b>Planet X</b>
+<a data-t="3" href="#home">Басты бет</a><a data-t="4" href="#history">Тарих</a><a data-t="5" href="#physics">Сипаттама</a><a data-t="6" href="#evidence">Дәлелдер</a><a data-t="7" href="#search">Іздеу физикасы</a><a data-t="8" href="#game">Ойын</a><a data-t="9" href="#sources">Дереккөз</a><button id="snd" title="Дыбыс">Дыбыс</button><select id="lg" title="Тіл"><option value="0">ҚАЗ</option><option value="1">РУС</option><option value="2">ENG</option></select><button id="pm" title="F">Презентация</button><button id="tts" title="Оқып беру">Оқу</button><button id="pdf" title="PDF / баспа">Баспа</button><button id="a11" title="Қолжетімділік">Қолжетімділік</button><button id="pst" title="Постер">Постер</button><button id="ncm" title="Пікір" style="display:none">Пікір</button><button id="nkh" title="?">Пернелер</button></nav>
+<main>
+
+<section class="page" id="p-home">
+<div class="hero"><div class="hero-t"><p data-t="12" class="mu">Есік «Білім-Инновация» лицейі · Ғылыми жоба · 2026</p>
+<h1 data-t="13">Тоғызыншы ғаламшар гипотезасы</h1>
+<p data-t="14">Күн жүйесінің шетінде көрінбейтін алып жасырынып жүр ме? Гравитация, инфрақызыл сәуле және 23 жылдық мұрағат деректері — бәрі осы сұраққа жауап іздейді.</p>
+<p class="cta"><a data-t="15" class="btn" href="#history">Саяхатты бастау</a> <a data-t="16" class="btn alt" href="#game">Ойнау</a></p></div><div class="hero-p"><canvas id="pl" width="320" height="320" class="float" style="width:min(300px,72vw);display:block;margin:0 auto"></canvas><canvas id="p3d" width="700" height="700" class="float" style="width:min(380px,84vw);display:none;margin:0 auto"></canvas></div></div>
+<h2 data-t="17" class="rv">Күн жүйесі қозғалыста</h2>
+<canvas id="orb" class="c" width="900" height="460"></canvas>
+<p data-t="18" class="mu rv" style="font-size:13px">Қашықтық логарифмдік масштабта. Пунктир эллипс — Planet X-тің болжамды орбитасы (a≈500 а.б., e≈0,4).</p>
+<h2 data-t="19" class="rv">3D: Күн жүйесі және Planet X орбитасы</h2>
+<div class="v3" id="s3d"></div><div class="tb"><button data-t="20" class="btn alt" data-a="auto">Автоайналу</button><button class="btn alt" data-a="in">＋</button><button class="btn alt" data-a="out">−</button><button data-t="21" class="btn alt" id="s3f">◎ Planet X-ке фокус</button><button class="btn alt" id="ntb">Экскурсия</button><button class="btn alt" id="narb">AR</button></div>
+<p data-t="22" class="mu" style="font-size:13px">Тінтуірмен (немесе саусақпен) айналдырыңыз. Қашықтық қысылған масштабта (d<sup>0,42</sup>), қозғалыс уақыты шартты. Орбита көлбеуі иллюстрация ретінде берілген.</p>
+<div class="grid" style="margin-top:20px">
+<div class="card stat rv"><div class="n" data-to="630">0</div><small data-t="23">а.б. — IRAS–AKARI кандидаты</small></div>
+<div class="card stat rv"><div class="n" data-to="23">0</div><small data-t="24">жыл — бақылаулар арасы</small></div>
+<div class="card stat rv"><div class="n" data-to="6">0</div><small data-t="25">° — Күн осінің еңкеюі</small></div>
+<div class="card stat rv"><div class="n" data-to="10">0</div><small data-t="26">M⊕ — ең жоғарғы масса бағасы</small></div></div>
+<div class="card rv"><h3 data-t="27">Жобаның мақсаты</h3><p data-t="28">Planet X гипотезасының пайда болуын, болжамды физикалық-орбиталық сипаттамаларын, алыс транснептундық нысандарға әсерін және оны алыс инфрақызыл диапазонда іздеудің физикалық негіздерін талдау. Планет әзірге тікелей суретпен расталмаған, сондықтан қатаң <b>гипотеза</b> ретінде қарастырылады.</p></div>
+</section>
+
+<section class="page" id="p-history">
+<h1 data-t="29" style="font-size:clamp(30px,5vw,46px)">Ұғымның тарихы</h1>
+<div class="card" style="margin-bottom:14px"><label><span data-t="30">Уақыт сызығы:</span> <b id="tyv">2026</b></label><input type="range" id="tys" min="1781" max="2026" value="2026"> <button data-t="31" class="btn alt" id="typ" style="padding:6px 14px;font-size:13px">Ойнату</button></div>
+<div class="tl">
+<div class="card rv"><span class="yr">1781–1846</span><h3 data-t="32">Нептунның ашылуы</h3><p data-t="33">Гершель Уранды тапқаннан кейін оның орбитасы Ньютон заңынан ауытқитыны байқалды. Леверье есептеді, Галле 1846 жылы 23 қыркүйекте Нептунды болжанған нүктеден тапты.</p></div>
+<div class="card rv"><span class="yr">1906–1915</span><h3 data-t="34">Лоуэлл және «Planet X»</h3><p data-t="35">Персивал Лоуэлл тоғызыншы ғаламшарды іздеуді бастады. «X» — белгісіз шама. 1915 жылы ол массасы ~7 M⊕, қашықтығы 43 а.б., периоды ~282 жыл деп болжады.</p></div>
+<div class="card rv"><span class="yr">1930</span><h3 data-t="36">Плутонның ашылуы</h3><p data-t="37">18 ақпанда Клайд Томбо блинк-компаратор арқылы Егіздер шоқжұлдызы аймағында қозғалатын әлсіз нысанды тапты. Плутон ұзақ уақыт тоғызыншы ғаламшар саналды.</p></div>
+<div class="card rv"><span class="yr">1978–1993</span><h3 data-t="38">Лоуэлл болжамының жабылуы</h3><p data-t="39">Харон ашылғаннан кейін Плутон массасы Жердің 0,0022 бөлігі екені анықталды. 1989 жылы Voyager 2 Нептун массасын нақтылады, 1993 жылы Стэндиш Уран «ауытқуларының» жойылғанын көрсетті.</p></div>
+<div class="card rv"><span class="yr">2006</span><h3 data-t="40">Плутон — ергежейлі ғаламшар</h3><p data-t="41">Эрида ашылғаннан кейін IAU ғаламшарға үш шарт қойды: Күнді айналу, сфералық пішін, орбита маңайын тазарту. Плутон соңғысын орындамады.</p></div>
+<div class="card rv"><span class="yr">2016</span><h3 data-t="42">Батыгин мен Браун: Planet Nine</h3><p data-t="43">Caltech ғалымдары Седна, 2012 VP113 және тағы төрт нысан орбитасының бір бағытқа топтасуын көрсетті; кездейсоқ болу ықтималдығы 0,007%-дан төмен.</p></div>
+<div class="card rv"><span class="yr">2025</span><h3 data-t="44">IRAS–AKARI кандидаты</h3><p data-t="45">Phan, Goto және әріптестері 23 жылдық аралықта қозғалған инфрақызыл көзді ~630 а.б. қашықтықта анықтады. Растау әлі қажет.</p></div></div>
+<h2 data-t="46" class="rv">Тарихи Planet X және заманауи Planet Nine</h2>
+<div class="card rv"><table><tr><th data-t="47">Өлшем</th><th data-t="48">Лоуэлл (1915)</th><th data-t="49">Батыгин–Браун (2016)</th></tr>
+<tr><td data-t="50">Негіздеме</td><td data-t="51">Уран/Нептун ауытқулары</td><td data-t="52">ETNO орбиталарының топтасуы</td></tr>
+<tr><td data-t="53">Масса</td><td>~7 M⊕</td><td>5–10 M⊕</td></tr><tr><td data-t="54">Қашықтық</td><td data-t="55">~43 а.б.</td><td data-t="56">300–700 а.б.</td></tr>
+<tr><td data-t="57">Период</td><td data-t="58">~282 жыл</td><td data-t="59">10 000–20 000 жыл</td></tr><tr><td data-t="60">Мәртебе</td><td data-t="61">Жоққа шығарылған</td><td data-t="62">Белсенді зерттелуде</td></tr></table></div>
+<h2 data-t="257" class="rv">Басқа гипотезалармен салыстыру</h2>
+<div class="card rv"><table><tr><th data-t="258">Гипотеза</th><th data-t="259">Жылы</th><th data-t="50">Негіздеме</th><th data-t="60">Мәртебе</th></tr>
+<tr><td>Nemesis</td><td>1984</td><td data-t="260">Массалы жойылулардың кезеңділігін түсіндіретін қызыл немесе қоңыр ергежейлі серік жұлдыз</td><td data-t="261">Жойылу теориялары WISE-тен бұрын да негізінен жоққа шығарылған</td></tr>
+<tr><td>Tyche</td><td>1999</td><td data-t="262">Оорт бұлтындағы Юпитер массалы газ алыбы (комета орбиталарының ауытқуын түсіндіру үшін)</td><td data-t="263">WISE (Luhman, 2014): Юпитерден үлкен дене 26 000 а.б.-ге дейін жоқ</td></tr>
+<tr><td data-t="264">Planet X (Лоуэлл)</td><td>1915</td><td data-t="51">Уран/Нептун ауытқулары</td><td data-t="61">Жоққа шығарылған</td></tr>
+<tr><td>Planet Nine</td><td>2016</td><td data-t="52">ETNO орбиталарының топтасуы</td><td data-t="265">Белсенді зерттелуде, расталмаған</td></tr></table></div>
+<p class="mu" style="font-size:13px"><span data-t="266">WISE деректері бойынша Сатурн өлшемді дене 10 000 а.б.-ге дейін және Юпитерден үлкен дене 26 000 а.б.-ге дейін жоқ (NASA/JPL, 2014).</span> <a data-t="267" href="https://www.nasa.gov/press/2014/march/nasas-wise-survey-finds-thousands-of-new-stars-but-no-planet-x" target="_blank" rel="noopener">NASA хабарламасы</a></p>
+</section>
+
+<section class="page" id="p-physics">
+<h1 data-t="63" style="font-size:clamp(30px,5vw,46px)">Болжамды сипаттамалар</h1>
+<div class="grid">
+<div class="card rv"><h3 data-t="64">Масса</h3><p data-t="65">5–10 M⊕ ≈ (3,0–6,0)·10²⁵ кг. Бұл «Супер-Жер» / шағын мұзды алып санаты: Жер мен Уран (14,5 M⊕) арасындағы бос орынды толтырады.</p></div>
+<div class="card rv"><h3 data-t="66">Қашықтық</h3><p data-t="67">Үлкен жарты ось 300–700 а.б. Күн сәулесі 2–4 тәулікте жетеді. Voyager 1 (~170 а.б.) одан 2–4 есе жақын.</p></div>
+<div class="card rv"><h3 data-t="68">Период</h3><p data-t="69">Кеплердің 3-заңы: T = a<sup>3/2</sup> ≈ 10 000–20 000 жыл. a = 630 а.б. үшін T ≈ 15 813 жыл.</p></div>
+<div class="card rv"><h3 data-t="70">Температура</h3><p data-t="71">Күн сәулесінен тек ~12 К, бірақ ішкі жылу есебінен нақты тиімді температура ~35–50 К.</p></div></div>
+<div class="card"><h3 data-t="72">Кеплер калькуляторы</h3><label><span data-t="73">Үлкен жарты ось a:</span> <b id="ka">500</b> <span data-t="74">а.б.</span></label><input type="range" id="kr" min="30" max="1500" value="500" step="10"><div class="grid" style="margin-top:10px"><div class="stat"><div class="n" id="ky" style="font-size:26px">—</div><small data-t="75">орбиталық период T = a<sup>3/2</sup></small></div><div class="stat"><div class="n" id="kv" style="font-size:26px">—</div><small data-t="76">дөңгелек орбитадағы жылдамдық</small></div><div class="stat"><div class="n" id="kl" style="font-size:26px">—</div><small data-t="77">Күн сәулесінің жету уақыты</small></div><div class="stat"><div class="n" id="kn" style="font-size:26px">—</div><small data-t="78">Нептун периодынан есе ұзақ</small></div></div></div>
+<div class="card"><h3 data-t="209">Өз планетаңды жаса</h3><div class="sl"><span data-t="210">Масса, M⊕:</span> <b id="nbmv">7</b></div><input type="range" id="nbm" min="1" max="15" step="0.5" value="7"><div class="sl"><span data-t="211">Радиус, R⊕:</span> <b id="nbrv">3.0</b></div><input type="range" id="nbr" min="1" max="6" step="0.1" value="3"><div class="sl"><span data-t="212">Альбедо:</span> <b id="nbav">0.30</b></div><input type="range" id="nba" min="0.05" max="0.9" step="0.05" value="0.3"><div class="sl"><span data-t="213">Қашықтық, а.б.:</span> <b id="nbdv">500</b></div><input type="range" id="nbd" min="50" max="1000" step="10" value="500"><div class="sl"><span data-t="214">Тиімді температура, К:</span> <b id="nbtv">40</b></div><input type="range" id="nbt" min="20" max="120" step="1" value="40"><div class="grid" style="margin-top:10px"><div class="stat"><div class="n" id="nbg1" style="font-size:22px">—</div><small data-t="215">беткі тартылыс</small></div><div class="stat"><div class="n" id="nbg2" style="font-size:22px">—</div><small data-t="216">екінші ғарыштық жылдамдық</small></div><div class="stat"><div class="n" id="nbg3" style="font-size:22px">—</div><small data-t="217">орташа тығыздық</small></div><div class="stat"><div class="n" id="nbg4" style="font-size:22px">—</div><small data-t="218">көрінетін жұлдыздық шама (шағылған жарық)</small></div><div class="stat"><div class="n" id="nbg5" style="font-size:22px">—</div><small data-t="219">сәуле шыңының толқын ұзындығы</small></div><div class="stat"><div class="n" id="nbg6" style="font-size:22px">—</div><small data-t="220">Pan-STARRS1 · Rubin көре ала ма?</small></div></div><p data-t="221" class="mu" style="font-size:13px;margin-top:8px">Жуықтау: жұлдыздық шама стандартты H-формуламен (фазасыз) есептелген; шектер шамамен: Pan-STARRS1 ≈22, Rubin бір көрініс ≈24,5, 10 жыл ≈27,5.</p></div>
+<h2 data-t="79" class="rv">Ішкі құрылымы</h2>
+<div class="card rv"><p data-t="80"><b style="color:#ffffff">Ядро</b> — силикат пен темір-никель, ~1–2 M⊕. <b style="color:#8f80e0">Мұзды мантия</b> — H₂O, NH₃, CH₄, массаның ~65–75%. <b style="color:#6ec8e6">Атмосфера</b> — H₂ мен He, ~10–20%.</p>
+<div class="bar"><i style="width:15%;background:#ffffff;float:left"></i><i style="width:70%;background:#7c6bd6;float:left"></i><i style="width:15%;background:#6ec8e6;float:left"></i></div>
+<p data-t="81" class="mu">Радиусы ~2,5–3,7 R⊕ (16 000–23 500 км), тығыздығы 1,5–2,2 г/см³.</p></div>
+<h2 data-t="82" class="rv">3D қима (схема)</h2>
+<div class="v3" id="i3d" style="height:clamp(260px,44vw,380px)"></div><div class="tb"><button data-t="20" class="btn alt" data-a="auto">Автоайналу</button><button class="btn alt" data-a="in">＋</button><button class="btn alt" data-a="out">−</button></div>
+<p class="mu" style="font-size:13px"><span style="color:#ffffff">●</span> ядро · <span style="color:#7c6bd6">●</span> мұзды мантия · <span style="color:#6ec8e6">●</span> атмосфера. Қабат қалыңдықтары схемалық, масштабсыз.</p>
+<h2 data-t="83" class="rv">Салыстыру</h2>
+<div class="card rv"><table><tr><th></th><th data-t="84">Жер</th><th data-t="85">Нептун</th><th>Planet X</th></tr>
+<tr><td data-t="86">Масса (M⊕)</td><td>1,0</td><td>17,15</td><td>5–10</td></tr><tr><td data-t="87">Радиус (R⊕)</td><td>1,0</td><td>3,88</td><td>2,5–3,7</td></tr>
+<tr><td data-t="54">Қашықтық</td><td data-t="88">1 а.б.</td><td data-t="89">30,1 а.б.</td><td data-t="56">300–700 а.б.</td></tr><tr><td data-t="57">Период</td><td data-t="90">1 жыл</td><td data-t="91">164,8 жыл</td><td data-t="92">10–20 мың жыл</td></tr>
+<tr><td data-t="93">Эксцентриситет</td><td>0,0167</td><td>0,0086</td><td>0,2–0,5</td></tr><tr><td data-t="94">Температура</td><td data-t="95">255 К</td><td data-t="96">55 К</td><td data-t="97">35–50 К</td></tr></table></div>
+<h2 data-t="98" class="rv">Өлшемдерді салыстыру (3D)</h2>
+<div class="v3" id="c3d" style="height:clamp(240px,40vw,340px)"></div><div class="tb"><button data-t="20" class="btn alt" data-a="auto">Автоайналу</button><button class="btn alt" data-a="in">＋</button><button class="btn alt" data-a="out">−</button></div>
+<p data-t="99" class="mu" style="font-size:13px">Радиустар масштабпен: Жер — 1, Нептун — 3,88, Planet X — 2,5–3,7 R⊕ (сары сымды қабықша — белгісіздік аралығының жоғарғы шегі).</p>
+<h2 data-t="100" class="rv">Қашықтық шкаласы: Күннен Planet X-ке</h2>
+<canvas id="ds" class="c" width="900" height="260"></canvas>
+<div class="tb"><button data-t="101" class="btn" id="dsb">Ұшуды бастау</button><button class="btn alt" id="nsb">Орбиталар әні</button><span class="mu" id="dsr" style="align-self:center"></span></div>
+<p data-t="102" class="mu" style="font-size:13px">Логарифмдік шкала. Жарық пен Voyager 1 үшін жету уақыты есептеледі (Voyager 1 жылдамдығы ≈3,6 а.б./жыл, тұрақты деп жуықталған). Сары белдеу — Planet X-тің болжамды қашықтығы (300–700 а.б.).</p>
+<p data-t="222" class="mu" style="font-size:13px">Әр планета өз периодына сай нотамен «ойнайды»: период қысқа болған сайын дыбыс жоғары әрі жиі. Төмен гуіл — Planet X.</p>
+</section>
+
+<section class="page" id="p-evidence">
+<h1 data-t="103" style="font-size:clamp(30px,5vw,46px)">Гравитациялық дәлелдер</h1>
+<p data-t="104">Нептуннан тыс ETNO нысандарының перигелийі 30–40 а.б.-дан асады, сондықтан Нептун оларға әсер етпейді. Бірақ орбиталары бір бағытқа топтасқан.</p>
+<canvas id="etn" class="c" width="900" height="420"></canvas>
+<p data-t="105" class="mu" style="font-size:13px">Сары — Planet X (қарама-қарсы бағыт, анти-туралану); көгілдір — ETNO орбиталары. Орбиталар баяу «тыныстайды».</p>
+<h2 data-t="106" class="rv">3D: ETNO орбиталарының кеңістіктегі топтасуы</h2>
+<div class="v3" id="e3d"></div><div class="tb"><button data-t="20" class="btn alt" data-a="auto">Автоайналу</button><button class="btn alt" data-a="in">＋</button><button class="btn alt" data-a="out">−</button></div>
+<p data-t="107" class="mu" style="font-size:13px">Сызықтық масштаб (1 бірлік ≈ 55 а.б.), тор қадамы ≈ 140 а.б., тор — эклиптика жазықтығы. Көгілдір — ETNO орбиталары мен олардың перигелий бағыты; сары — Planet X-тің болжамды орбитасы мен қарама-қарсы бағыты (иллюстрация).</p>
+<div class="card"><h3 data-t="108">Planet X орбитасын өзгертіп көр</h3><div class="sl"><span data-t="109">Үлкен жарты ось a, а.б.:</span> <b id="xav">460</b></div><input type="range" id="xa" min="300" max="700" value="460"><div class="sl"><span data-t="110">Эксцентриситет e:</span> <b id="xev">0.30</b></div><input type="range" id="xe" min="0.1" max="0.6" step="0.01" value="0.3"><div class="sl"><span data-t="111">Көлбеу i:</span> <b id="xiv">20°</b></div><input type="range" id="xi" min="0" max="40" value="20"><p class="mu" id="xo" style="margin-top:10px"></p></div>
+<h2 data-t="268" class="rv">Топтасу механизмі (схемалық модель)</h2>
+<canvas id="nsm" class="c" width="900" height="420"></canvas>
+<div class="tb"><button class="btn" id="nsx"></button><button data-t="269" class="btn alt" id="nsr">Қайта бастау</button><span class="mu" id="nso" style="align-self:center"></span></div>
+<p data-t="270" class="mu" style="font-size:13px">Ойыншық (Adler типті) модель: Planet X болғанда перигелий бағыттары тұрақты бағытқа «құлыпталады», болмағанда баяу шашырайды. Бұл нақты N-дене есебі емес, тек идеяны көрсетеді.</p>
+<div class="card rv"><input id="nef" class="ta" data-ph="0" placeholder="Іздеу / Search…" style="margin-bottom:8px"><table id="netab" class="sortable"><tr><th data-t="112">Нысан</th><th data-t="113">a (а.б.)</th><th data-t="114">q (а.б.)</th><th data-t="115">Q (а.б.)</th><th>i (°)</th></tr>
+<tr><td data-t="116">90377 Седна</td><td>506,8</td><td>76,2</td><td>937</td><td>11,9</td></tr><tr><td>2012 VP113</td><td>263</td><td>80,5</td><td>446</td><td>24</td></tr>
+<tr><td>2004 VN112</td><td>327</td><td>47,3</td><td>607</td><td>25,6</td></tr><tr><td>2007 TG422</td><td>502</td><td>35,6</td><td>968</td><td>18,6</td></tr>
+<tr><td>2010 GB174</td><td>351</td><td>48,5</td><td>654</td><td>21,6</td></tr><tr><td>2013 RF98</td><td>363</td><td>36,1</td><td>690</td><td>29,6</td></tr>
+<tr><td data-t="117">Лелеакухонуа</td><td>1085</td><td>65</td><td>2105</td><td>11,7</td></tr></table></div>
+<div class="grid">
+<div class="card rv"><h3 data-t="118">1. Топтасу</h3><p data-t="119">Перигелий бойлығы бір секторда (ϖ ≈ 25°–118°). Алып ғаламшарсыз бұл бірнеше жүз млн жылда жойылар еді.</p></div>
+<div class="card rv"><h3 data-t="120">2. Анти-туралану</h3><p data-t="121">Секулярлық резонансқа сәйкес ETNO перигелийлері Planet X-ке қарама-қарсы (180°) орналасады.</p></div>
+<div class="card rv"><h3 data-t="122">3. Күн осінің еңкеюі</h3><p data-t="123">5–10 M⊕ ғаламшардың торкі Күн экваторын 6°-қа еңкейте алады (Bailey, Batygin, Brown, 2016).</p></div>
+<div class="card rv"><h3 data-t="124">4. Тік орбиталар</h3><p data-t="125">Нику мен Драку сияқты i ≈ 60°–110° нысандар Козаи–Лидов механизмімен түсіндіріледі.</p></div></div>
+<h2 data-t="126" class="rv">Скептиктер не дейді?</h2>
+<div class="card rv"><p data-t="127">Напье және Лоулер тобы топтасу бақылау іріктемесінің әсері (selection bias) болуы мүмкін деп есептейді. Батыгин мен Браун қайта есептеп, топтасу кездейсоқтықтан 99,6% сенімділікпен ерекшеленетінін көрсетті. 2024 жылы Pan-STARRS1 іздеуі параметр кеңістігінің 78%-ын тексеріп, жақын аймақтарды жоққа шығарды, ал алыс әрі әлсіз аймақтар ашық қалды.</p></div>
+<h2 data-t="128" class="rv">Баламалы түсініктемелер</h2>
+<div class="grid"><div class="card rv"><h3 data-t="129">Алыс нысандардың өзара тартылысы</h3><p data-t="130">Madigan &amp; McCourt (2016) және Sefilian &amp; Touma (2019) жұмыстарында топтасуды алыс мұзды денелер дискісінің өз гравитациясы түсіндіре алады деп ұсынылған, яғни Planet X қажет емес.</p></div>
+<div class="card rv"><h3 data-t="131">Алғашқы қара тесік</h3><p data-t="132">Scholtz &amp; Unwin (2020) Planet Nine орнында бірнеше Жер массасындай, өлшемі бірнеше сантиметр алғашқы қара тесік болуы мүмкін деп ұсынды. Бұл қосымша гипотеза, оны бақылаумен тексеру қиын.</p></div>
+<div class="card rv"><h3 data-t="133">Қай жауап дұрыс?</h3><p data-t="134">Шешуші дәлел — тікелей бақылау. Planet X табылса, гипотеза расталады; табылмаса, баламалар күшейеді.</p></div></div>
+<p data-t="135" class="mu" style="font-size:13px">Аталған баламалардың ешқайсысы әзірге шешуші түрде расталмаған.</p>
+</section>
+
+<section class="page" id="p-search">
+<h1 data-t="136" style="font-size:clamp(30px,5vw,46px)">Неге инфрақызыл?</h1>
+<p data-t="137">Көрінетін жарық ғаламшардан шағылысып, екі рет әлсірейді (1/r⁴). Меншікті жылу сәулеленуі тек бір рет әлсірейді (1/r²).</p>
+<div class="card"><h3 data-t="138">Интерактивті калькулятор</h3>
+<label>Күннен қашықтық: <b id="rv">600</b> а.б.</label>
+<input type="range" id="rs" min="30" max="700" value="600" step="10">
+<p style="margin:10px 0 0">Көрінетін жарық (30/r)⁴ — <b id="vt"></b></p><div class="bar"><i id="vb" style="background:#6ec8e6"></i></div>
+<p style="margin:0">Инфрақызыл (30/r)² — <b id="it"></b></p><div class="bar"><i id="ib" style="background:#ffd36e"></i></div>
+<p class="mu" id="rt"></p></div>
+<div class="grid">
+<div class="card rv"><h3 data-t="139">Стефан–Больцман</h3><p data-t="140">L = 4πR²σT⁴. Ішкі жылу тұрақты, сондықтан інфрақызыл ағын 1/r² заңымен кемиді.</p></div>
+<div class="card rv"><h3 data-t="141">Вин заңы</h3><p data-t="142">λmax = b/T = 2898 мкм·К / (35–50 К) ≈ 58–83 мкм — алыс инфрақызыл диапазон.</p></div>
+<div class="card rv"><h3 data-t="143">Неге ғарыштан?</h3><p data-t="144">Су буы мен CO₂ 30–300 мкм сәулені жұтады, сондықтан суытылған ғарыш телескоптары қажет.</p></div></div>
+<h2 data-t="223" class="rv">Қашықтық бойынша жарықтың әлсіреуі</h2>
+<canvas id="nlg" class="c" width="900" height="300"></canvas>
+<div class="sl"><span data-t="213">Қашықтық, а.б.:</span> <b id="nlv">500</b></div><input type="range" id="nls" min="1" max="1000" step="1" value="500">
+<p class="mu" id="nlo"></p>
+<p data-t="224" class="mu" style="font-size:13px">Бірлікке нормаланған жарық ағыны (1 а.б.-де = 1). Көгілдір — шағылған жарық (1/r⁴), сары — жылулық сәулелену (1/r²).</p>
+<h2 data-t="145" class="rv">Аспан картасы (схема)</h2>
+<canvas id="sky" class="c" width="900" height="450" style="cursor:crosshair;touch-action:pan-y"></canvas>
+<div class="tb"><button data-t="146" class="btn" data-k="ec">эклиптика</button><button data-t="147" class="btn" data-k="gal">Құс жолы жазықтығы</button><button class="btn" data-k="ps">Pan-STARRS1</button><button data-t="148" class="btn" data-k="ru">Rubin (шамамен)</button><span class="mu" id="skp" style="align-self:center"></span></div>
+<div class="tb"><input id="nsr1" class="ta" data-ph="1" placeholder="RA, h" style="width:90px"><input id="nsd1" class="ta" data-ph="2" placeholder="Dec, °" style="width:90px"><button data-t="271" class="btn alt" id="nsa">＋ Нүкте қою</button><button data-t="272" class="btn alt" id="nsc">Тазалау</button><a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener" style="align-self:center">JPL Horizons</a></div>
+
+<p data-t="149" class="mu" style="font-size:13px">Экваторлық координаттар (RA/Dec). Эклиптика мен галактика жазықтығы есептелген; Pan-STARRS1 (Dec &gt; −30°) және Rubin (шамамен Dec −65°…+5°) қамту аймақтары — шамамен, схемалық. Planet X-тің нақты орны белгісіз, сондықтан картада көрсетілмеген.</p>
+<h2 data-t="225" class="rv">Rubin іздеу симуляциясы</h2>
+<canvas id="nrs" class="c" width="900" height="300"></canvas>
+<div class="sl"><span data-t="226">Жыл:</span> <b id="nry">0</b></div><input type="range" id="nrt" min="0" max="10" step="0.1" value="0"><div class="tb"><button data-t="227" class="btn" id="nrp">Симуляцияны іске қосу</button></div>
+<p class="mu" id="nro"></p>
+<p data-t="228" class="mu" style="font-size:13px">Көрсетілім: 700 кездейсоқ орбиталық орын эклиптика маңында. Жасыл — табылды, сары — Rubin аймағында, бірақ тым әлсіз, сұр — аймақтан тыс. Планетаның жұлдыздық шамасы «Өз планетаңды жаса» блогынан алынады; Rubin тереңдігінің өсуі жуықтап алынған модель.</p>
+<h2 data-t="150" class="rv">IRAS және AKARI</h2>
+<div class="card rv"><table><tr><th></th><th>IRAS</th><th>AKARI</th></tr><tr><td data-t="151">Ұшырылуы</td><td>25.01.1983</td><td>21.02.2006</td></tr><tr><td data-t="152">Айна</td><td data-t="153">57 см</td><td data-t="154">68,5 см</td></tr><tr><td data-t="155">Толқын ұзындығы</td><td data-t="156">60, 100 мкм</td><td data-t="157">65, 90, 140, 160 мкм</td></tr><tr><td data-t="158">Ажыратымдылық</td><td>2–4′</td><td>1–1,5′</td></tr></table>
+<p data-t="159">Стационарлық көздер 23 жылда қозғалмайды, ал 300–700 а.б.-дағы ғаламшар ~42–70′ (0,7°–1,1°) жылжиды. Жұптық сәйкестендіру ~630 а.б.-дағы кандидатты көрсетті, оны AKARI-дің 6 айлық қос бақылауы қолдайды.</p>
+<p data-t="160">Келесі қадам — Вера Рубин (8,4 м, 3,2 гигапиксель), Subaru және JWST арқылы тікелей растау.</p></div>
+</section>
+
+<section class="page" id="p-game">
+<h1 data-t="161" style="font-size:clamp(30px,5vw,46px)">Blink-компаратор: Planet X-ті тап!</h1>
+<p data-t="162">Клайд Томбо Плутонды дәл осылай тапқан. Екі кадр (IRAS 1983 және AKARI 2006) ауысып тұрады. Қозғалған жалғыз нүктені басыңыз. Деңгей өскен сайын ығысу азаяды.</p>
+<div id="gmodes" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" data-m="blink">Blink</button><button data-t="163" class="btn alt" data-m="scan">IR-сканер</button><button data-t="164" class="btn alt" data-m="quiz">Квиз</button></div><div class="hud"><div>Деңгей: <span id="gl">1</span></div><div>Ұпай: <span id="gs">0</span></div><div>Өмір: <span id="gh">●●●</span></div><div>Уақыт: <span id="gt">15</span></div></div>
+<canvas id="gm" class="c" width="720" height="440" style="cursor:crosshair"></canvas>
+<div id="qz" class="card" style="display:none"></div><p style="text-align:center"><button class="btn" id="gb">Бастау</button></p>
+<p class="mu" id="gmsg" style="text-align:center"></p>
+<div class="card" id="ach"><h3 data-t="229">Жетістіктер</h3><div id="achl"></div><p class="mu" id="achb"></p></div>
+<h2 data-t="273" class="rv">🃏 Флэшкарталар</h2>
+<div class="card" id="nfc"><div id="nfq" tabindex="0" role="button" style="min-height:90px;font-size:20px;cursor:pointer;text-align:center;padding:18px"></div><div class="tb"><button data-t="274" class="btn alt" id="nff">Аудару</button><button data-t="275" class="btn alt" id="nfn">Келесі</button><button data-t="276" class="btn alt" id="nfs">Араластыру</button><span class="mu" id="nfc2" style="align-self:center"></span></div></div>
+
+</section>
+
+<section class="page" id="p-sources">
+<h1 data-t="166" style="font-size:clamp(30px,5vw,46px)">Дереккөздер мен қорытынды</h1>
+<h2 data-t="167" class="rv">Дәлелдер таразысы</h2>
+<div class="grid"><div class="card rv"><h3 data-t="168">Гипотезаны қолдайтын аргументтер</h3>
+<div><span data-t="169" class="tag a">бақылау</span><span data-t="52">ETNO орбиталарының топтасуы</span> <small class="mu">Batygin &amp; Brown, 2016</small></div>
+<div><span data-t="170" class="tag m">модель</span><span data-t="171">ETNO анти-туралануы</span> <small class="mu">Batygin &amp; Brown, 2016</small></div>
+<div><span data-t="170" class="tag m">модель</span><span data-t="172">Күн осінің ~6° еңкеюі</span> <small class="mu">Bailey, Batygin &amp; Brown, 2016</small></div>
+<div><span data-t="170" class="tag m">модель</span><span data-t="173">Нику мен Драку сияқты тік орбиталар</span></div>
+<div><span data-t="174" class="tag u">расталмаған</span><span data-t="175">IRAS–AKARI кандидаты (~630 а.б.)</span> <small class="mu">Phan, Goto et al., 2025</small></div></div>
+<div class="card rv"><h3 data-t="176">Қарсы және ашық сұрақтар</h3>
+<div><span data-t="177" class="tag u">ашық</span><span data-t="178">Топтасу бақылау іріктемесінің әсері болуы мүмкін</span> <small class="mu">Napier et al., 2021; Shankman et al., 2017</small></div>
+<div><span data-t="177" class="tag u">ашық</span><span data-t="179">Pan-STARRS1 параметр кеңістігінің 78%-ын тексерді; алыс әрі әлсіз аймақтар қалды</span></div>
+<div><span data-t="177" class="tag u">ашық</span><span data-t="180">Тікелей сурет әлі жоқ</span></div>
+<div><span data-t="177" class="tag u">ашық</span><span data-t="181">Кандидатқа тәуелсіз растау қажет</span></div></div></div>
+<p data-t="182" class="mu" style="font-size:13px">Бақылау — өлшенген; модель — теориялық есеп; расталмаған — тәуелсіз растау жоқ. Бұл аргументтерді жүйелеу үшін, сандық баға емес.</p>
+<div class="card rv"><h3 data-t="183">Қорытынды</h3><p data-t="184">Planet X — расталған ғаламшар емес, ғылыми гипотеза. Оның пайдасына орбиталар топтасуы, Күн осінің еңкеюі және IRAS–AKARI кандидаты айтылады; қарсы уәж — бақылау іріктемесі. Түпкілікті жауап тікелей суретке түсіруден келеді.</p></div>
+<h2 data-t="230" class="rv">Аудитория дауысы</h2>
+<div class="card rv" id="nvt"><p data-t="231" style="font-weight:600">Сіздің ойыңызша, Planet X шынымен бар ма?</p><div class="tb"><button data-t="232" class="btn" data-r="1">Қорғау басы</button><button data-t="233" class="btn alt" data-r="2">Қорғау соңы</button></div><div class="tb"><button data-t="234" class="btn" data-v="yes">Иә</button><button data-t="235" class="btn" data-v="no">Жоқ</button><button data-t="236" class="btn alt" data-v="unk">Білмеймін</button></div><div class="vrd" data-rd="1"><b data-t="232">Қорғау басы</b> · <span class="vn">0</span> <span data-t="237">дауыс</span><div class="vbr" data-k="yes"><span data-t="234">Иә</span><i style="width:0;background:#8fe3b0"></i><em>0</em></div><div class="vbr" data-k="no"><span data-t="235">Жоқ</span><i style="width:0;background:#ffffff"></i><em>0</em></div><div class="vbr" data-k="unk"><span data-t="236">Білмеймін</span><i style="width:0;background:#97a6e8"></i><em>0</em></div></div><div class="vrd" data-rd="2"><b data-t="233">Қорғау соңы</b> · <span class="vn">0</span> <span data-t="237">дауыс</span><div class="vbr" data-k="yes"><span data-t="234">Иә</span><i style="width:0;background:#8fe3b0"></i><em>0</em></div><div class="vbr" data-k="no"><span data-t="235">Жоқ</span><i style="width:0;background:#ffffff"></i><em>0</em></div><div class="vbr" data-k="unk"><span data-t="236">Білмеймін</span><i style="width:0;background:#97a6e8"></i><em>0</em></div></div><p data-t="238" class="mu" id="nvs" style="font-size:13px">Тікелей дауыс беру бұл жерде қолжетімсіз: ол жарияланған сілтеме бойынша, жүйеге кірген қатысушыларға ғана жұмыс істейді.</p></div>
+<h2 data-t="239" class="rv">Тексерілген дереккөздер</h2>
+<div class="card rv" id="nrf"></div>
+<div class="tb"><button data-t="240" class="btn alt" id="nbc">BibTeX көшіру</button><button data-t="241" class="btn alt" id="nbdl">.bib жүктеу</button></div>
+<h2 data-t="277" class="rv">Planet X туралы сұра</h2>
+<div class="card rv" id="nai"><div class="tb"><button data-t="278" class="btn alt" data-c="1">Planet X неге әлі табылмады?</button><button data-t="197" class="btn alt" data-c="1">ETNO топтасуы кездейсоқ болуы мүмкін бе?</button><button data-t="199" class="btn alt" data-c="1">IRAS–AKARI кандидаты расталды ма?</button></div><textarea id="naq" class="ta" rows="2" data-ph="3" placeholder="Сұрағыңыз…"></textarea><div class="tb"><button data-t="279" class="btn" id="nag">Сұрау</button></div><div id="nao"></div><p class="mu" id="nam" style="font-size:13px"></p></div>
+<h2 data-t="185" class="rv">Сұрақ-жауап</h2>
+<div class="card rv qa"><details><summary data-t="186">Неге «Planet X» деп аталады?</summary><p data-t="187">«X» — белгісіз шама. Лоуэлл белгісіз тоғызыншы ғаламшарды осылай атаған; заманауи нұсқасы Planet Nine деп те аталады.</p></details><details><summary data-t="188">Неге ол әлі табылмады?</summary><p data-t="189">Ол өте алыс (300–700 а.б.) және әлсіз: шағылған көрінетін жарық 1/r⁴ заңымен әлсірейді. Pan-STARRS1 параметр кеңістігінің 78%-ын тексерді, ал алыс әрі әлсіз аймақтар ашық қалды.</p></details><details><summary data-t="190">Плутон неге ғаламшар емес?</summary><p data-t="191">2006 жылы IAU ғаламшарға үш шарт қойды: Күнді айналу, сфералық пішін және орбита маңайын тазарту. Плутон соңғысын орындамады.</p></details><details><summary data-t="192">Planet X пен Planet Nine айырмашылығы неде?</summary><p data-t="193">Лоуэлл (1915) ~7 M⊕ массаны және ~43 а.б. қашықтықты болжады; Батыгин мен Браун (2016) 5–10 M⊕ және 300–700 а.б. деп есептейді.</p></details><details><summary data-t="194">Неге оны инфрақызыл диапазонда іздейді?</summary><p data-t="195">Меншікті жылу сәулеленуі 1/r² заңымен кемиді, ал ~35–50 К температурада сәуле шыңы ~58–83 мкм-де, яғни алыс инфрақызыл аймақта.</p></details><details><summary data-t="196">Неге ғарыштан іздеу керек?</summary><p data-t="144">Су буы мен CO₂ 30–300 мкм сәулені жұтады, сондықтан суытылған ғарыш телескоптары қажет.</p></details><details><summary data-t="197">ETNO топтасуы кездейсоқ болуы мүмкін бе?</summary><p data-t="198">Батыгин мен Браун кездейсоқ болу ықтималдығы 0,007%-дан төмен деп бағалады. Скептиктер (Напье, Лоулер) мұны бақылау іріктемесінің әсері болуы мүмкін деп санайды.</p></details><details><summary data-t="199">IRAS–AKARI кандидаты расталды ма?</summary><p data-t="200">Жоқ. Кандидат ~630 а.б. қашықтықта 23 жылда қозғалған көз ретінде табылды; растау үшін Вера Рубин, Subaru және JWST қажет.</p></details><details><summary data-t="201">Планета Күнді қанша жылда айналады?</summary><p data-t="202">10 000–20 000 жыл. Нақты есепті «Кеплер калькуляторы» арқылы көруге болады.</p></details><details><summary data-t="203">Күн осінің еңкеюіне қатысы қандай?</summary><p data-t="123">5–10 M⊕ ғаламшардың торкі Күн экваторын 6°-қа еңкейте алады (Bailey, Batygin, Brown, 2016).</p></details><details><summary data-t="204">Бұл жоба нені дәлелдейді?</summary><p data-t="205">Жоба Planet X-ті расталған ғаламшар ретінде емес, ғылыми гипотеза ретінде талдайды; тікелей суретке түсіру ғана түпкілікті жауап береді.</p></details></div>
+<div class="card rv"><h3 data-t="206">Әдебиеттер</h3><p>1. Batygin &amp; Brown (2016). Evidence for a distant giant planet in the Solar System. <i>AJ</i>, 151(2), 22.<br>2. Phan, Goto et al. (2025). Planet Nine candidate in the IRAS and AKARI all-sky surveys. <i>PASA</i>.<br>3. Brown, Holman &amp; Batygin (2024). A Pan-STARRS1 Search for Planet Nine. <i>AJ</i>.<br>4. Batygin, Adams, Brown &amp; Becker (2019). The Planet Nine Hypothesis. <i>Physics Reports</i>, 805, 1–53.<br>5. Bailey, Batygin &amp; Brown (2016). Solar Obliquity Induced by Planet Nine. <i>AJ</i>, 152(5), 126.<br>6. NASA Science. Hypothetical Planet X.<br>7. Howells (2024). Is Planet X/Planet Nine real? The Planetary Society.<br>8. Caltech (2016). Caltech Researchers Find Evidence of a Real Ninth Planet.</p></div>
+<div class="card rv"><p data-t="207" class="mu">Ғылыми жетекші: Дархан Жакенов · Есік қаласы, 2026</p></div>
+</section>
+</main>
+<footer><div class="cr"><div class="card"><small>Web Designer</small><h3>Serikzhanuly Yelaman</h3><a href="mailto:elaserikzhanuly@gmail.com">elaserikzhanuly@gmail.com</a></div><div class="card"><small>Founder</small><h3>Bakytbek Yerasyl</h3><a href="mailto:yerasylusedthe@gmail.com">yerasylusedthe@gmail.com</a></div></div><p data-t="208">Planet X · Ғарыш физикасы және астрофизика</p><span id="net"></span></footer>
+<div id="nkb"><div id="nkbc"></div></div>
+<div id="nrep"><div><h3 data-t="280">Қорғау есебі</h3><div id="nrept"></div><div class="tb"><button data-t="242" class="btn" id="nrepx">✕ Жабу</button></div></div></div>
+<div id="ar"><video id="narvid" playsinline muted autoplay></video><div id="narv"></div><button data-t="242" class="btn" id="narx">✕ Жабу</button><p id="narm"></p></div>
+<div id="a11p"><b data-t="243">Қолжетімділік</b><div class="tb"><button class="btn alt" data-x="fm">A−</button><button class="btn alt" data-x="fp">A+</button><button data-t="244" class="btn alt" data-x="hc">◐ Жоғары контраст</button><button data-t="245" class="btn alt" data-x="lt">Жарық тақырып</button><button data-t="246" class="btn alt" data-x="rm">Қозғалысты азайту</button><button data-t="247" class="btn alt" data-x="rs">Қалпына келтіру</button></div></div>
+<div id="poster"><div class="pz"><div class="nop" style="text-align:right"><button data-t="248" class="btn alt" id="ppr">Басып шығару</button> <button class="btn alt" id="pcl">✕</button></div><h1>Planet X</h1><p data-t="13" class="ps">Тоғызыншы ғаламшар гипотезасы</p><div class="pg"><div><b>5–10 M⊕</b><span data-t="249">болжамды масса</span></div><div><b data-t="56">300–700 а.б.</b><span data-t="250">болжамды қашықтық</span></div><div><b>10 000–20 000</b><span data-t="251">жыл — орбиталық период</span></div><div><b>&lt; 0,007%</b><span data-t="252">топтасудың кездейсоқ болу ықтималдығы</span></div></div><p data-t="253">Planet X әзірге тікелей суретпен расталмаған: бұл ғылыми гипотеза. Оны қолдайтын аргументтер: ETNO орбиталарының топтасуы, Күн осінің еңкеюі және IRAS–AKARI кандидаты. Қарсы аргумент: бақылау іріктемесінің әсері.</p><div class="pq"><div id="pqr"></div><div><label data-t="254" for="qu">Сайт сілтемесі</label><input id="qu"><p data-t="255">QR-кодты сканерлеп, сайтқа өтіңіз.</p></div></div><p data-t="256" style="margin-top:24px;font-size:13px">Лицей «Білім-Инновация», Есік · Ғылыми жоба · 2026</p></div></div>
+<script>function LD(a){document.write('<script src="'+a[0]+'"'+(a.length>1?' onerror="LD('+JSON.stringify(a.slice(1)).replace(/"/g,'&quot;')+')"':'')+'><\/script>')}</script>
+<script>LD(['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js','qrcode.min.js']);LD(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','three.min.js'])</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* background stars */
+const bg=$('#bg'),bx=bg.getContext('2d');let S=[];
+function rb(){bg.width=innerWidth;bg.height=innerHeight;S=Array.from({length:140},()=>({x:Math.random()*bg.width,y:Math.random()*bg.height,r:Math.random()*1.4+.2,p:Math.random()*6,v:Math.random()*.15+.03}))}
+rb();addEventListener('resize',rb);
+let SH=[];
+(function f(t){bx.clearRect(0,0,bg.width,bg.height);
+[[.2,.3,'110,60,255'],[.8,.7,'0,170,255'],[.6,.15,'255,90,140']].forEach((n,i)=>{const X=bg.width*(n[0]+.05*Math.sin(t/4000+i)),Y=bg.height*(n[1]+.05*Math.cos(t/5000+i)),r=Math.max(bg.width,bg.height)*.35,g=bx.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'rgba('+n[2]+',.13)');g.addColorStop(1,'rgba('+n[2]+',0)');bx.globalAlpha=1;bx.fillStyle=g;bx.fillRect(0,0,bg.width,bg.height)});
+if(Math.random()<.004)SH.push({x:Math.random()*bg.width*.7,y:Math.random()*bg.height*.5,l:0});
+SH=SH.filter(s=>s.l<40);SH.forEach(s=>{s.x+=14;s.y+=7;s.l++;bx.globalAlpha=1-s.l/40;bx.strokeStyle='#bfe9ff';bx.lineWidth=2;bx.beginPath();bx.moveTo(s.x,s.y);bx.lineTo(s.x-90,s.y-45);bx.stroke()});for(const s of S){s.y+=s.v;if(s.y>bg.height)s.y=0;bx.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));bx.fillStyle='#fff';bx.beginPath();bx.arc(s.x,s.y,s.r,0,7);bx.fill()}requestAnimationFrame(f)})(0);
+/* orbits */
+const oc=$('#orb'),ox=oc.getContext('2d');
+const PL=[['#b5b5b5',.39,4,4.1],['#e8c88a',.72,6,1.6],['#4fa3ff',1,6,1],['#e0734a',1.52,5,.53],['#d9b38c',5.2,11,.084],['#e6d08a',9.5,9,.034],['#7fe0e6',19.2,8,.012],['#4b6bff',30.1,8,.006]];
+const R=a=>40+55*Math.log10(a);
+function drawOrb(t){const w=oc.width,h=oc.height,cx=w/2,cy=h/2;ox.clearRect(0,0,w,h);
+const pu=30+4*Math.sin(t/400);const g=ox.createRadialGradient(cx,cy,2,cx,cy,pu);g.addColorStop(0,'#fff6c0');g.addColorStop(.3,'#ffb347');g.addColorStop(1,'rgba(255,150,40,0)');ox.fillStyle=g;ox.beginPath();ox.arc(cx,cy,pu,0,7);ox.fill();
+BL.forEach(b=>{const a=b[0]+t/1000*b[3];ox.fillStyle=b[4];ox.fillRect(cx+b[1]*Math.cos(a),cy+b[1]*Math.sin(a),1.7,1.7)});PL.forEach(p=>{const r=R(p[1]);ox.strokeStyle='rgba(120,140,220,.22)';ox.beginPath();ox.arc(cx,cy,r,0,7);ox.stroke();const a=t/1000*p[3]*.6;ox.shadowColor=p[0];ox.shadowBlur=16;ox.fillStyle=p[0];ox.beginPath();ox.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),p[2]*.7,0,7);ox.fill();ox.shadowBlur=0});
+const a=185,e=.25,c=a*e,b=a*Math.sqrt(1-e*e),rot=-.3;
+ox.save();ox.translate(cx,cy);ox.rotate(rot);ox.setLineDash([6,6]);ox.strokeStyle='rgba(255,200,90,.6)';ox.beginPath();ox.ellipse(-c,0,a,b,0,0,7);ox.stroke();ox.restore();
+const E=t/4000;const px=-c+a*Math.cos(E),py=b*Math.sin(E);const X=cx+px*Math.cos(rot)-py*Math.sin(rot),Y=cy+px*Math.sin(rot)+py*Math.cos(rot);
+const gl=ox.createRadialGradient(X,Y,1,X,Y,18);gl.addColorStop(0,'#ffd36e');gl.addColorStop(1,'rgba(255,170,60,0)');ox.fillStyle=gl;ox.beginPath();ox.arc(X,Y,18,0,7);ox.fill();ox.fillStyle='#ffd36e';ox.beginPath();ox.arc(X,Y,6,0,7);ox.fill();
+for(let k=0;k<3;k++){const rr=((t/30+k*20)%60);ox.strokeStyle='rgba(255,211,110,'+(1-rr/60)*.6+')';ox.beginPath();ox.arc(X,Y,6+rr,0,7);ox.stroke()}ox.fillStyle='#ffd36e';ox.font='14px system-ui';ox.fillText('Planet X (?)',X+12,Y-10)}
+/* ETNO */
+const ec=$('#etn'),ex=ec.getContext('2d');const ET=[[506,.85,'Sedna'],[263,.7,'2012 VP113'],[327,.86,'2004 VN112'],[502,.93,'2007 TG422'],[351,.86,'2010 GB174'],[363,.9,'2013 RF98']];
+function drawEt(t){const w=ec.width,h=ec.height,cx=w/2,cy=h/2;ex.clearRect(0,0,w,h);ex.fillStyle='#ffffff';ex.beginPath();ex.arc(cx,cy,7,0,7);ex.fill();
+const k=.33,wob=Math.sin(t/2500)*.05;
+ET.forEach((o,i)=>{const a=o[0]*k*.7,q=o[0]*(1-o[1])*0+ (o[0]*(1-o[1])),e=o[1],b=a*Math.sqrt(1-e*e),c=a*e,rot=Math.PI*.78+i*.06+wob;
+ex.save();ex.translate(cx,cy);ex.rotate(rot);ex.strokeStyle='rgba(110,231,255,.55)';ex.beginPath();ex.ellipse(c,0,a*1,b*1,0,0,7);ex.stroke();ex.restore();});
+ex.save();ex.translate(cx,cy);ex.rotate(-Math.PI*.22+wob);ex.setLineDash([6,6]);ex.strokeStyle='rgba(255,211,110,.8)';const a=200,e=.4;ex.beginPath();ex.ellipse(a*e,0,a,a*Math.sqrt(1-e*e)*.8,0,0,7);ex.stroke();ex.restore();
+ex.fillStyle='#ffd36e';ex.font='13px system-ui';ex.fillText('ϖ(Planet X)',cx+150,cy-110);ex.fillStyle='#6ee7ff';ex.fillText('ETNO ϖ',cx-250,cy+110)}
+let cur='';(function loop(t){if(cur==='home'){drawOrb(t);G3?drawPl3(t):drawPl(t)}if(cur==='evidence')drawEt(t);requestAnimationFrame(loop)})(0);
+/* router */
+const names=['home','history','physics','evidence','search','game','sources'];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('[data-to]'))cnt(e.target.querySelector('[data-to]'));io.unobserve(e.target)}}),{threshold:.15});
+function cnt(el){if(el.done)return;el.done=1;const to=+el.dataset.to;let s=0;const id=setInterval(()=>{s+=Math.ceil(to/40);if(s>=to){s=to;clearInterval(id)}el.textContent=s},30)}
+function route(){let h=location.hash.slice(1);if(!names.includes(h))h='home';cur=h;
+$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+scrollTo(0,0);$$('#p-'+h+' .rv').forEach(e=>{e.classList.remove('in');io.observe(e)});if(h!=='game')stopG()}
+addEventListener('hashchange',route);route();
+/* calculator */
+const rs=$('#rs');function calc(){const r=+rs.value,v=Math.pow(30/r,4),i=Math.pow(30/r,2);$('#rv').textContent=r;
+$('#vt').textContent=(v*100).toPrecision(2)+'% (1/'+Math.round(1/v).toLocaleString('en')+')';$('#it').textContent=(i*100).toFixed(2)+'% (1/'+Math.round(1/i)+')';
+$('#vb').style.width=Math.max(v*100,.6)+'%';$('#ib').style.width=(i*100)+'%';$('#rt').textContent='Инфрақызыл ағын көрінетін жарықтан ~'+Math.round(i/v).toLocaleString('en')+' есе күшті қалады.'}
+rs.oninput=calc;calc();
+/* game */
+const gc=$('#gm'),gx=gc.getContext('2d');var G=null;
+function stopG(){if(G){clearInterval(G.fi);clearInterval(G.ti);G=null}}
+function round(){const n=48,W=gc.width,H=gc.height;G.A=Array.from({length:n},()=>({x:30+Math.random()*(W-60),y:50+Math.random()*(H-90),r:1.5+Math.random()*2.5}));
+G.o=Math.floor(Math.random()*n);const sh=Math.max(14,56-G.lvl*6),an=Math.random()*6.28;G.B=G.A.map(s=>({...s}));const o=G.B[G.o];
+o.x=Math.min(W-20,Math.max(20,o.x+Math.cos(an)*sh));o.y=Math.min(H-20,Math.max(40,o.y+Math.sin(an)*sh));G.f=0;G.t=15;$('#gt').textContent=15;draw()}
+function draw(){if(!G)return;const W=gc.width,H=gc.height;gx.clearRect(0,0,W,H);const L=G.f?G.B:G.A;gx.fillStyle='#fff';L.forEach(s=>{gx.beginPath();gx.arc(s.x,s.y,s.r,0,7);gx.fill()});gx.fillStyle='#6ee7ff';gx.font='16px system-ui';gx.fillText(G.f?'AKARI · 2006':'IRAS · 1983',14,26)}
+function hud(){$('#gl').textContent=G.lvl;$('#gs').textContent=G.sc;$('#gh').textContent='●'.repeat(G.hp)||'—'}
+function lose(m){G.hp--;hud();$('#gmsg').textContent=m;if(G.hp<=0){end(false)}else round()}
+function end(w){const s=G.sc;stopG();$('#gmsg').textContent=(w?'Сіз Planet X-ті тапқан астрономсыз! ':'Ойын аяқталды. ')+'Ұпай: '+s;$('#gb').textContent='Қайта ойнау';gx.fillStyle='rgba(5,6,15,.7)';gx.fillRect(0,0,gc.width,gc.height)}
+$('#gb').onclick=()=>{stopG();G={lvl:1,sc:0,hp:3};$('#gmsg').textContent='';hud();round();G.fi=setInterval(()=>{G.f^=1;draw()},650);G.ti=setInterval(()=>{G.t--;$('#gt').textContent=G.t;if(G.t<=0)lose('Уақыт бітті!')},1000)};
+gc.onclick=e=>{if(!G)return;const r=gc.getBoundingClientRect(),x=(e.clientX-r.left)*gc.width/r.width,y=(e.clientY-r.top)*gc.height/r.height;
+const d=p=>Math.hypot(p.x-x,p.y-y);const ok=Math.min(d(G.A[G.o]),d(G.B[G.o]))<24;burst(e.clientX,e.clientY,ok?'#6ee7ff':'#ff5c7a',ok?70:24);if(ok){G.sc+=10*G.lvl+G.t;G.lvl++;hud();if(G.lvl>8)end(true);else{$('#gmsg').textContent='Дұрыс! Қозғалған нысан табылды.';round()}}else lose('Бұл — стационарлық жұлдыз.')};
+/* extras: progress, cursor glow, parallax, card tilt, offline status */
+const cg=$('#cg');
+addEventListener('pointermove',e=>{cg.style.left=e.clientX+'px';cg.style.top=e.clientY+'px';bg.style.transform='translate('+(-(e.clientX/innerWidth-.5)*24)+'px,'+(-(e.clientY/innerHeight-.5)*24)+'px) scale(1.05)'});
+addEventListener('scroll',()=>{const h=document.documentElement;$('#pg').style.width=(scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+x*6+'deg) rotateX('+-y*6+'deg) translateY(-3px)'});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c)c.style.transform=''});
+function nt(){$('#net').textContent=navigator.onLine?'Онлайн · сайт интернетсіз де жұмыс істейді':'Офлайн режим · барлығы жұмыс істеп тұр'}
+addEventListener('online',nt);addEventListener('offline',nt);nt();
+/* ===== cinematic upgrade ===== */
+const BL=[];for(let i=0;i<260;i++){const k=i<110;BL.push([Math.random()*6.283,R(k?2.8:38)+(Math.random()-.5)*(k?10:22),0,(k?.45:.06)*(.7+Math.random()*.6),k?'#a99':'#7da3ff'])}
+/* warp intro */
+const wp=$('#wp'),wc=wp.getContext('2d');let WS=[],t0=performance.now(),wOn=false;
+function wi(){wp.width=innerWidth;wp.height=innerHeight;WS=Array.from({length:380},()=>({a:Math.random()*6.283,d:Math.random()*.8+.02,z:Math.random()*.8+.2}))}wi();
+function warp(now){if(!wOn)return;const e=(now-t0)/1000,sp=e<2.2?.004+e*e*.01:Math.max(.0008,.05*(1-(e-2.2)/1.4)),w=wp.width,h=wp.height,cx=w/2,cy=h/2,m=Math.max(w,h);
+wc.fillStyle='rgba(2,3,10,'+(sp>.02?.3:.6)+')';wc.fillRect(0,0,w,h);
+WS.forEach(s=>{const d0=s.d;s.d+=sp*s.z*(1+s.d*3);if(s.d>1.2){s.d=.02;s.a=Math.random()*6.283}const x0=cx+Math.cos(s.a)*d0*m,y0=cy+Math.sin(s.a)*d0*m,x1=cx+Math.cos(s.a)*s.d*m,y1=cy+Math.sin(s.a)*s.d*m;wc.strokeStyle='hsl('+(200+s.d*80)+',90%,'+(60+s.d*30)+'%)';wc.lineWidth=.5+s.d*2.2;wc.beginPath();wc.moveTo(x0,y0);wc.lineTo(x1,y1);wc.stroke()});
+if(e>3.6)endIntro();else requestAnimationFrame(warp)}
+function endIntro(){if(!wOn)return;wOn=false;$('#intro').classList.add('out')}
+$('#intro').onclick=endIntro;requestAnimationFrame(warp);
+addEventListener('hashchange',()=>{const f=$('#fl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')});
+/* particles */
+const tr=$('#tr'),tx=tr.getContext('2d');let PT=[];function rt(){tr.width=innerWidth;tr.height=innerHeight}rt();addEventListener('resize',rt);addEventListener('resize',wi);
+function burst(x,y,c,n){if(typeof sfx!=='undefined')(c==='#6ee7ff'?sfx.ok:sfx.bad)();for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*6+1;PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c,r:Math.random()*3+1})}PT.push({x,y,ring:1,c,l:1})}
+addEventListener('pointermove',e=>{if(Math.random()<.12)PT.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,l:.7,c:Math.random()<.5?'#6ee7ff':'#b388ff',r:Math.random()*2+.6})});
+(function ptl(){tx.clearRect(0,0,tr.width,tr.height);PT=PT.filter(p=>p.l>0);PT.forEach(p=>{if(p.ring){p.l-=.04;tx.globalAlpha=Math.max(0,p.l);tx.strokeStyle=p.c;tx.lineWidth=3;tx.beginPath();tx.arc(p.x,p.y,(1-p.l)*90,0,7);tx.stroke();return}p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.l-=.022;tx.globalAlpha=Math.max(0,p.l);tx.fillStyle=p.c;tx.shadowColor=p.c;tx.shadowBlur=10;tx.beginPath();tx.arc(p.x,p.y,p.r,0,7);tx.fill()});tx.shadowBlur=0;tx.globalAlpha=1;requestAnimationFrame(ptl)})();
+/* magnetic buttons */
+document.addEventListener('pointermove',e=>{$$('.btn').forEach(b=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.transform=Math.hypot(dx,dy)<90?'translate('+dx*.25+'px,'+dy*.25+'px) scale(1.06)':''})});
+/* hero planet */
+const pc=$('#pl'),pq=pc.getContext('2d');
+function drawPl(t){const W=320,c=160,R0=88;pq.clearRect(0,0,W,W);
+const ring=(a0,a1)=>{[[1.55,'rgba(150,200,255,.55)',10],[1.8,'rgba(255,255,255,.4)',6],[2.05,'rgba(180,140,255,.3)',3]].forEach(r=>{pq.strokeStyle=r[1];pq.lineWidth=r[2];pq.beginPath();pq.ellipse(c,c,R0*r[0],R0*r[0]*.28,-.35,a0,a1);pq.stroke()})};
+const mo=()=>{pq.fillStyle='#d9d9e8';pq.beginPath();pq.arc(c+Math.cos(t/1500)*135,c+Math.sin(t/1500)*38-10,6,0,7);pq.fill()};
+ring(Math.PI,2*Math.PI);if(Math.sin(t/1500)<0)mo();
+pq.save();pq.beginPath();pq.arc(c,c,R0,0,7);pq.clip();
+const g=pq.createLinearGradient(0,c-R0,0,c+R0);for(let i=0;i<=12;i++)g.addColorStop(i/12,'hsl('+(190+14*Math.sin(i*.9))+',65%,'+(48+14*Math.sin(i*1.7))+'%)');pq.fillStyle=g;pq.fillRect(0,0,W,W);
+for(let i=0;i<9;i++){const y=c-R0+i*R0*.22+8,sp=.012*(1+Math.sin(i*2)*.6),x=((t*sp+i*77)%296)+c-R0-60;pq.fillStyle='hsla('+(180+i*12)+',70%,75%,.28)';pq.beginPath();pq.ellipse(x,y,38+i*3,6+i%3*2,0,0,7);pq.fill()}
+const sh=pq.createRadialGradient(c-30,c-34,10,c,c,R0*1.15);sh.addColorStop(0,'rgba(255,255,255,.35)');sh.addColorStop(.45,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,12,.85)');pq.fillStyle=sh;pq.fillRect(0,0,W,W);pq.restore();
+pq.shadowColor='#6ee7ff';pq.shadowBlur=30;pq.strokeStyle='rgba(110,231,255,.5)';pq.lineWidth=2;pq.beginPath();pq.arc(c,c,R0+1,0,7);pq.stroke();pq.shadowBlur=0;
+ring(0,Math.PI);if(Math.sin(t/1500)>=0)mo()}
+/* ===== sound ===== */
+let AC=null,SND=true,AM=null,lastH=null;
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,ty,v,sl){if(!SND)return;try{const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function noiseSw(){if(!SND)return;try{const a=ac(),n=a.sampleRate*.8|0,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=b;f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(200,t);f.frequency.exponentialRampToValueAtTime(5000,t+.7);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+.8);s.connect(f);f.connect(g);g.connect(a.destination);s.start()}catch(e){}}
+const sfx={click:()=>tone(660,.09,'triangle',.12,1100),tick:()=>tone(1400,.03,'square',.03),ok:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.28,'sine',.13),i*75)),bad:()=>tone(180,.4,'sawtooth',.1,60),whoosh:noiseSw};
+function ambOn(){if(AM||!SND)return;try{const a=ac(),g=a.createGain(),f=a.createBiquadFilter(),l=a.createOscillator(),lg=a.createGain();g.gain.value=.05;f.type='lowpass';f.frequency.value=500;[55,82.4,110.3].forEach(x=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=x;o.connect(f);o.start()});l.frequency.value=.08;lg.gain.value=300;l.connect(lg);lg.connect(f.frequency);l.start();f.connect(g);g.connect(a.destination);AM=g}catch(e){}}
+$('#snd').onclick=()=>{SND=!SND;$('#snd').textContent=SND?'Дыбыс':'Дыбыссыз';if(AM)AM.gain.value=SND?.05:0;else if(SND)ambOn();sfx.click()};
+addEventListener('pointerdown',ambOn,{once:true});
+$$('nav a').forEach(a=>a.addEventListener('click',()=>sfx.click()));
+addEventListener('hashchange',()=>{sfx.whoosh();stopS()});
+document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.card,.btn');if(c&&c!==lastH){lastH=c;sfx.tick()}});
+/* intro skip (robust) */
+['pointerdown','click'].forEach(ev=>$('#intro').addEventListener(ev,()=>{sfx.whoosh();endIntro()}));addEventListener('keydown',endIntro);$('#sk').onclick=endIntro;
+/* ===== WebGL 3D planet ===== */
+const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R;uniform float T;uniform vec2 M;
+float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);}
+mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}
+void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;mat3 Q=rx(.5+M.y)*ry(M.x);
+vec3 o=Q*vec3(0,0,6.),r=Q*normalize(vec3(u,-2.2));vec3 L=normalize(Q*vec3(-.8,.5,.7));
+float b=dot(o,r),c=dot(o,o)-1.,d=b*b-c,tp=1e9;float mn=sqrt(max(dot(o,o)-b*b,0.));
+float halo=smoothstep(1.35,1.02,mn)*.4;vec3 col=vec3(.25,.6,1.)*halo;float al=halo;
+if(d>0.){tp=-b-sqrt(d);vec3 p=o+r*tp;vec3 q=ry(T*.25)*p;float v=q.y*7.+fb(q*2.5+vec3(0,T*.03,0))*3.;
+vec3 pc=mix(vec3(.10,.28,.65),vec3(.55,.9,1.),.5+.5*sin(v*2.));pc=mix(pc,vec3(.95,.8,.6),smoothstep(.62,.8,fb(q*4.+5.))*.5);
+float df=max(dot(p,L),0.),rim=pow(1.-max(dot(p,-r),0.),3.);col=pc*(.06+1.1*df)+vec3(.2,.6,1.)*rim*(.3+df);al=1.;}
+if(abs(r.y)>1e-4){float t=-o.y/r.y;if(t>0.&&t<tp){vec3 rp=o+r*t;float rr=length(rp.xz);
+if(rr>1.45&&rr<2.5){float k=.5+.25*sin(rr*55.)+fb(vec3(rr*40.,0,0))*.5;float gap=1.-smoothstep(0.,.03,abs(rr-1.95)-.04);
+float sh=dot(rp,L);float shd=(sh<0.&&length(rp-L*sh)<1.)?.25:1.;
+vec3 rc=vec3(.85,.8,.7)*k*shd*(.4+.7*max(dot(vec3(0,1,0),L),.2));
+float ra=(1.-gap)*.85*smoothstep(1.45,1.55,rr)*smoothstep(2.5,2.35,rr);col=mix(col,rc,ra);al=max(al,ra);}}}
+gl_FragColor=vec4(col*al,al);}`;
+const p3=$('#p3d');let G3=null,MX=0,MY=0,mx2=0,my2=0;
+addEventListener('pointermove',e=>{MX=(e.clientX/innerWidth-.5)*3;MY=(e.clientY/innerHeight-.5)*1});
+try{const g=p3.getContext('webgl',{alpha:true,premultipliedAlpha:true});if(g){const mk=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x};const pr=g.createProgram();g.attachShader(pr,mk(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));g.attachShader(pr,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);g.useProgram(pr);const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const al=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);G3={g,uR:g.getUniformLocation(pr,'R'),uT:g.getUniformLocation(pr,'T'),uM:g.getUniformLocation(pr,'M')};p3.style.display='block';pc.style.display='none'}}catch(e){G3=null;console.warn(e)}
+function drawPl3(t){const g=G3.g;mx2+=(MX-mx2)*.05;my2+=(MY-my2)*.05;g.viewport(0,0,700,700);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(G3.uR,700,700);g.uniform1f(G3.uT,t/1000);g.uniform2f(G3.uM,mx2,my2);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
+/* ===== game modes ===== */
+let MODE='blink',SC=null,QZ=null;
+const GD={blink:'Екі кадр ауысып тұрады (IRAS 1983 және AKARI 2006). Қозғалған жалғыз нүктені басыңыз. Деңгей өскен сайын ығысу азаяды.',scan:'IR-сканер: тінтуірді (немесе саусақты) жылжытып, жасырын қозғалатын суық нысанды табыңыз. Жақындаған сайын дыбыс жиілейді! Сигналды 100%-ға жеткізіңіз.',quiz:'Квиз: жоба материалы бойынша 8 сұраққа жауап беріңіз. Әр дұрыс жауап +10 ұпай.'};
+function setMode(m){MODE=m;stopG();stopS();$$('#gmodes button').forEach(b=>b.classList.toggle('alt',b.dataset.m!==m));$('#p-game p').textContent=GD[m];gc.style.display=m==='quiz'?'none':'block';gc.style.touchAction='none';$('#qz').style.display='none';$('#gmsg').textContent='';$('#gb').textContent='Бастау';$('#gb').style.display='';gx.clearRect(0,0,gc.width,gc.height);$('#gl').textContent=1;$('#gs').textContent=0;$('#gh').textContent='●●●';$('#gt').textContent='—'}
+$$('#gmodes button').forEach(b=>b.onclick=()=>{sfx.click();setMode(b.dataset.m)});
+const _bs=$('#gb').onclick;$('#gb').onclick=()=>{sfx.click();if(MODE==='blink')_bs();else if(MODE==='scan')scan();else quiz()};
+function stopS(){if(SC){cancelAnimationFrame(SC.raf);clearInterval(SC.ti);SC=null}}
+function scHud(){$('#gl').textContent=SC.lvl;$('#gs').textContent=SC.sc;$('#gh').textContent='●'.repeat(SC.hp)||'—';$('#gt').textContent=SC.t}
+function scan(){stopG();stopS();const W=gc.width,H=gc.height;SC={lvl:1,sc:0,hp:3,sig:0,t:20,mx:W/2,my:H/2,f:0,ph:Math.random()*6,st:Array.from({length:70},()=>[Math.random()*W,Math.random()*H,Math.random()*1.6+.4,Math.random()*6])};$('#gmsg').textContent='';scHud();SC.ti=setInterval(()=>{SC.t--;scHud();if(SC.t<=0)sloss('Уақыт бітті!')},1000);SC.raf=requestAnimationFrame(sloop)}
+function sloss(m){SC.hp--;SC.sig=0;SC.t=20;scHud();sfx.bad();$('#gmsg').textContent=m;if(SC.hp<=0){const s=SC.sc;stopS();$('#gmsg').textContent='Ойын аяқталды. Ұпай: '+s;$('#gb').textContent='Қайта ойнау'}}
+gc.addEventListener('pointermove',e=>{if(!SC)return;const r=gc.getBoundingClientRect();SC.mx=(e.clientX-r.left)*gc.width/r.width;SC.my=(e.clientY-r.top)*gc.height/r.height});
+function sloop(now){if(!SC)return;const S=SC,W=gc.width,H=gc.height,t=now/1000,sp=.35+S.lvl*.12;S.f++;
+const tx=W/2+Math.sin(t*sp+S.ph)*W*.38,ty=H/2+Math.sin(t*sp*1.37)*H*.36,dist=Math.hypot(tx-S.mx,ty-S.my);
+S.sig=Math.max(0,Math.min(100,S.sig+(dist<70?.55+S.lvl*.05:-.4)));
+gx.fillStyle='#03040c';gx.fillRect(0,0,W,H);
+S.st.forEach(s=>{gx.globalAlpha=.3+.4*Math.abs(Math.sin(t+s[3]));gx.fillStyle='#fff';gx.fillRect(s[0],s[1],s[2],s[2])});gx.globalAlpha=1;
+const rg=gx.createRadialGradient(tx,ty,0,tx,ty,40);rg.addColorStop(0,'rgba(255,140,80,'+(.1+.8*S.sig/100)+')');rg.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=rg;gx.beginPath();gx.arc(tx,ty,40,0,7);gx.fill();
+gx.strokeStyle='#6ee7ff';gx.lineWidth=2;gx.beginPath();gx.arc(S.mx,S.my,70,0,7);gx.stroke();gx.globalAlpha=.4;gx.beginPath();gx.moveTo(S.mx-80,S.my);gx.lineTo(S.mx+80,S.my);gx.moveTo(S.mx,S.my-80);gx.lineTo(S.mx,S.my+80);gx.stroke();gx.globalAlpha=1;
+gx.fillStyle='#141a3a';gx.fillRect(20,H-26,W-40,10);gx.fillStyle=S.sig>66?'#6ee7ff':S.sig>33?'#b388ff':'#ffffff';gx.fillRect(20,H-26,(W-40)*S.sig/100,10);gx.fillStyle='#fff';gx.font='14px system-ui';gx.fillText('Сигнал '+Math.round(S.sig)+'%',22,H-34);
+const per=Math.max(4,Math.round(5+dist/12));if(S.f%per===0)tone(300+Math.max(0,1-dist/260)*1100,.05,'square',.04);
+if(S.sig>=100){S.sc+=100*S.lvl+S.t*5;S.lvl++;S.sig=0;S.t=20;const r=gc.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#6ee7ff',70);if(S.lvl>6){const s=S.sc;stopS();$('#gmsg').textContent='Барлық нысан табылды! Ұпай: '+s;$('#gb').textContent='Қайта ойнау';return}$('#gmsg').textContent='Нысан табылды! Келесі деңгей.';scHud()}
+S.raf=requestAnimationFrame(sloop)}
+const QS=[['Planet X-тің болжамды массасы қандай?',['1–2 M⊕','5–10 M⊕','50–100 M⊕','0,1 M⊕'],1],['Кеплердің 3-заңы бойынша a = 100 а.б. болса, период қанша?',['100 жыл','1 000 жыл','10 000 жыл','31 жыл'],1],['Шағылысқан көрінетін жарық қашықтыққа қалай тәуелді?',['1/r','1/r²','1/r³','1/r⁴'],3],['Меншікті инфрақызыл сәулелену қалай әлсірейді?',['1/r²','1/r⁴','1/r','әлсіремейді'],0],['Planet Nine гипотезасын 2016 жылы кім ұсынды?',['Лоуэлл мен Томбо','Батыгин мен Браун','Гершель мен Галле','Кеплер мен Ньютон'],1],['Вин заңы бойынша ~40 К дене қай диапазонда максимум шығарады?',['Рентген','Көрінетін','Алыс инфрақызыл','Радио'],2],['IRAS және AKARI бақылауларының арасы қанша?',['6 ай','10 жыл','23 жыл','100 жыл'],2],['Плутон қай жылы ергежейлі ғаламшар болды?',['1930','1978','1992','2006'],3]];
+function quiz(){stopG();stopS();QZ={i:0,sc:0};$('#gb').style.display='none';$('#qz').style.display='block';$('#gmsg').textContent='';qshow()}
+function qshow(){const q=QS[QZ.i],el=$('#qz');$('#gl').textContent=QZ.i+1;$('#gs').textContent=QZ.sc;el.innerHTML='<h3>'+(QZ.i+1)+' / '+QS.length+'</h3><p style="font-size:18px">'+q[0]+'</p>'+q[1].map((o,k)=>'<button class="btn alt" data-k="'+k+'" style="display:block;width:100%;margin:8px 0;text-align:left">'+o+'</button>').join('');
+el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===q[2],r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,ok?'#6ee7ff':'#ff5c7a',ok?50:16);if(ok)QZ.sc+=10;$('#gs').textContent=QZ.sc;el.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q[2]){x.style.background='#1c7a55';x.style.color='#fff'}});if(!ok){b.style.background='#8a2a3d';b.style.color='#fff'}setTimeout(()=>{QZ.i++;if(QZ.i<QS.length)qshow();else{el.innerHTML='<h3>Квиз аяқталды!</h3><p style="font-size:22px">Ұпай: '+QZ.sc+' / '+QS.length*10+'</p><button class="btn" id="qr">Қайта</button>';$('#qr').onclick=quiz}},1000)})}
+
+/* ===== 3D scenes (Three.js) + navigation extras ===== */
+(function(){
+const MSG='<p class="mu" style="padding:24px">3D көрініс үшін интернет және WebGL қажет (Three.js жүктелмеді). Офлайн жұмыс үшін three.min.js (r128) файлын осы HTML-дің жанына қойыңыз.</p>';
+if(typeof THREE==='undefined'){['s3d','e3d','i3d','c3d'].forEach(i=>{const e=$('#'+i);if(e)e.innerHTML=MSG});return}
+const AX=new THREE.Vector3(1,0,0),AY=new THREE.Vector3(0,1,0),V0=new THREE.Vector3();
+function kep(a,e,M){M=((M%6.2832)+6.2832)%6.2832;let E=e>.8?Math.PI:M;for(let i=0;i<10;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return[a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E)]}
+function Vp(px,py,inc,om,fn){const v=new THREE.Vector3(px,0,py).applyAxisAngle(AX,inc).applyAxisAngle(AY,om),l=v.length()||1;return v.multiplyScalar(fn(l)/l)}
+function ell(a,e,inc,om,fn,col,dash,op){const p=[];for(let k=0;k<=180;k++){const E=k/180*6.2832;p.push(Vp(a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E),inc,om,fn))}
+const g=new THREE.BufferGeometry().setFromPoints(p),m=dash?new THREE.LineDashedMaterial({color:col,dashSize:.5,gapSize:.35,transparent:true,opacity:op}):new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}),l=new THREE.Line(g,m);if(dash)l.computeLineDistances();return l}
+function glow(c,s){const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));sp.scale.set(s,s,1);return sp}
+function lab(t,col){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.font='26px system-ui';x.fillStyle=col;x.fillText(t,6,40);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.set(8,2,1);s.center.set(0,.5);return s}
+function stars(sc,n,r){const p=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*6.283,v=Math.acos(2*Math.random()-1),d=r*(.8+Math.random()*.2);p[i*3]=d*Math.sin(v)*Math.cos(u);p[i*3+1]=d*Math.cos(v);p[i*3+2]=d*Math.sin(v)*Math.sin(u)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd8ff,size:.4,transparent:true,opacity:.75})))}
+function belt(sc,r0,r1,n,th,col,sz){const p=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0);p[i*3]=r*Math.cos(a);p[i*3+1]=(Math.random()-.5)*th;p[i*3+2]=r*Math.sin(a)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({color:col,size:sz,transparent:true,opacity:.8})))}
+function dirLine(sc,om,len,col,txt){const d=new THREE.Vector3(Math.cos(om),0,-Math.sin(om)).multiplyScalar(len);sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V0,d]),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.8})));const l=lab(txt,'#'+col.toString(16).padStart(6,'0'));l.position.copy(d);sc.add(l)}
+function mk3d(id,page,build,d0,ph0){
+const el=$('#'+id);let rd;try{rd=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){el.innerHTML=MSG;return null}
+rd.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));el.appendChild(rd.domElement);
+const sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(45,1,.1,500),st={th:.6,ph:ph0||1.1,d:d0,z:1,auto:true,tg:new THREE.Vector3()},upd=build(sc,st);let w=0,h=0,dr=null;
+el.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];st.auto=false;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+el.addEventListener('pointermove',e=>{if(!dr)return;st.th-=(e.clientX-dr[0])*.008;st.ph=Math.max(.15,Math.min(3,st.ph-(e.clientY-dr[1])*.008));dr=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(v=>el.addEventListener(v,()=>dr=null));
+el.tabIndex=0;el.setAttribute('role','application');el.setAttribute('aria-label','3D: ←→↑↓ айналдыру, + − масштаб, бос орын — автоайналу');
+el.addEventListener('keydown',e=>{const k=e.key;let h=1;if(k==='ArrowLeft')st.th-=.1;else if(k==='ArrowRight')st.th+=.1;else if(k==='ArrowUp')st.ph=Math.max(.15,st.ph-.08);else if(k==='ArrowDown')st.ph=Math.min(3,st.ph+.08);else if(k==='+'||k==='=')st.z=Math.max(.35,st.z*.9);else if(k==='-')st.z=Math.min(2.2,st.z*1.1);else if(k===' ')st.auto=!st.auto;else h=0;if(h){if(k!==' ')st.auto=false;e.preventDefault();e.stopPropagation()}});
+const tb=el.nextElementSibling;tb&&tb.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='auto')st.auto=!st.auto;if(a==='in')st.z=Math.max(.35,st.z*.8);if(a==='out')st.z=Math.min(2.2,st.z*1.25);sfx.click()});
+(function lp(t){requestAnimationFrame(lp);if(cur!==page)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+if(W!==w||H!==h){w=W;h=H;rd.setSize(W,H,false);rd.domElement.style.cssText='width:100%;height:100%;display:block';cm.aspect=W/H;cm.updateProjectionMatrix()}
+if(st.auto&&!document.documentElement.classList.contains('rm'))st.th+=.0016;upd(t/1000,st);const D=st.d*st.z,s=Math.sin(st.ph);
+cm.position.set(D*s*Math.sin(st.th),D*Math.cos(st.ph),D*s*Math.cos(st.th)).add(st.tg);cm.lookAt(st.tg);rd.render(sc,cm)})(0);
+return st}
+/* 1) Solar system + Planet X */
+const fnH=d=>Math.pow(d,.42)*1.6,XO=[500,.4,.35,2.6];
+const HB=(sc,st)=>{
+sc.add(new THREE.AmbientLight(0x6070a0,.6));sc.add(new THREE.PointLight(0xfff2dd,1.7,0,0));stars(sc,1400,150);
+sc.add(new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshBasicMaterial({color:0xffc566})));sc.add(glow('rgba(255,190,100,.9)',4.5));
+belt(sc,2.25,2.6,500,.12,0x998877,.06);belt(sc,6.9,8.4,800,.5,0x7da3ff,.05);
+const pl=[];PL.forEach(p=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.07+p[2]*.022,20,14),new THREE.MeshLambertMaterial({color:p[0]}));
+if(p[1]===9.5){const r=new THREE.Mesh(new THREE.RingGeometry(.34,.5,40),new THREE.MeshBasicMaterial({color:0xe6d08a,side:THREE.DoubleSide,transparent:true,opacity:.6}));r.rotation.x=1.4;m.add(r)}
+sc.add(m);sc.add(ell(p[1],0,0,0,fnH,0x4a5a9a,false,.4));pl.push([m,p[1],Math.random()*6.28])});
+const xm=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16),new THREE.MeshBasicMaterial({color:0xffd36e})),xh=glow('rgba(255,211,110,.8)',3),xl=lab('Planet X (?)','#ffd36e');
+xm.add(xh);xm.add(xl);xl.position.set(.5,.8,0);sc.add(xm);sc.add(ell(XO[0],XO[1],XO[2],XO[3],fnH,0xffd36e,true,.85));st.d=46;
+return(t,st)=>{pl.forEach(q=>{const k=kep(q[1],0,q[2]+t*.5*Math.pow(q[1],-.5));q[0].position.copy(Vp(k[0],k[1],0,0,fnH))});
+const k=kep(XO[0],XO[1],1.2+t*.02);xm.position.copy(Vp(k[0],k[1],XO[2],XO[3],fnH));xh.scale.setScalar(3+.5*Math.sin(t*2));
+st.tg.lerp(st.fol?xm.position:V0,.05);st.d+=((st.dd||(st.fol?13:46))-st.d)*.04}};const S1=mk3d('s3d','home',HB,46,1.1);window.mk3d=mk3d;window.HB=HB;window.S1=S1;
+const bf=$('#s3f');if(bf&&S1)bf.onclick=()=>{S1.fol=!S1.fol;bf.textContent=S1.fol?'◎ Жалпы көрініс':'◎ Planet X-ке фокус';sfx.click()};
+/* 2) ETNO clustering in 3D */
+const fnE=d=>d*.018;
+window.S2=mk3d('e3d','evidence',(sc,st)=>{
+stars(sc,900,150);const gr=new THREE.GridHelper(50,20,0x2a3566,0x151c3c);gr.material.transparent=true;gr.material.opacity=.5;sc.add(gr);
+sc.add(new THREE.Mesh(new THREE.SphereGeometry(.3,20,16),new THREE.MeshBasicMaterial({color:0xffb347})));sc.add(glow('rgba(255,190,100,.9)',2.4));
+const E=[[506.8,76.2,11.9],[263,80.5,24],[327,47.3,25.6],[502,35.6,18.6],[351,48.5,21.6],[363,36.1,29.6],[1085,65,11.7]],bd=[],OL=[],OM=.75;
+E.forEach((o,i)=>{const e=1-o[1]/o[0],inc=o[2]*Math.PI/180,om=OM+(i%3-1)*.12;const ol1=ell(o[0],e,inc,om,fnE,0x6ee7ff,false,.7);OL.push(ol1);sc.add(ol1);const m=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),new THREE.MeshBasicMaterial({color:0x6ee7ff}));sc.add(m);bd.push([m,o[0],e,inc,om,Math.random()*6.28])});
+const X=[460,.3,.35,OM+Math.PI];let xl=ell(X[0],X[1],X[2],X[3],fnE,0xffd36e,true,.9);sc.add(xl);st.setX=(a,e,i)=>{sc.remove(xl);xl.geometry.dispose();X[0]=a;X[1]=e;X[2]=i;xl=ell(a,e,i,X[3],fnE,0xffd36e,true,.9);sc.add(xl)};st.hl=k=>OL.forEach((l,j)=>{l.material.opacity=k<0||k===j?(k===j?1:.7):.2;l.material.color.setHex(k===j?0xffffff:0x6ee7ff)});
+const xm=new THREE.Mesh(new THREE.SphereGeometry(.34,20,14),new THREE.MeshBasicMaterial({color:0xffd36e}));xm.add(glow('rgba(255,211,110,.8)',2.6));sc.add(xm);
+dirLine(sc,OM,16,0x6ee7ff,'ETNO ϖ');dirLine(sc,OM+Math.PI,16,0xffd36e,'Planet X ϖ');
+return t=>{bd.forEach(b=>{const k=kep(b[1],b[2],b[5]+t*.9*Math.pow(b[1],-.5));b[0].position.copy(Vp(k[0],k[1],b[3],b[4],fnE))});
+const k=kep(X[0],X[1],2+t*.9*Math.pow(X[0],-.5));xm.position.copy(Vp(k[0],k[1],X[2],X[3],fnE))}},62,1.0);
+/* 3) Internal structure cutaway */
+mk3d('i3d','physics',(sc,st)=>{
+sc.add(new THREE.AmbientLight(0x8899bb,.8));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(4,3,5);sc.add(dl);
+const g=new THREE.Group();sc.add(g);
+[[.34,0xd9784a,1],[.78,0x7c6bd6,1],[1,0x6ec8e6,.4]].forEach(L=>g.add(new THREE.Mesh(new THREE.SphereGeometry(L[0],48,32,0,Math.PI*1.5),new THREE.MeshLambertMaterial({color:L[1],transparent:L[2]<1,opacity:L[2],side:THREE.DoubleSide}))));
+g.rotation.z=.25;return t=>{g.rotation.y=t*.15}},3.6,1.25);
+/* 4) Size comparison */
+mk3d('c3d','physics',(sc,st)=>{sc.add(new THREE.AmbientLight(0x8899bb,.8));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(4,3,5);sc.add(dl);st.auto=false;st.th=0;
+const gs=[];[[1,0x4fa3ff,-3.2,'Жер'],[3.88,0x4b6bff,0,'Нептун'],[3.1,0x8ccfe8,3.4,'Planet X']].forEach(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(o[0]*.36,40,28),new THREE.MeshLambertMaterial({color:o[1]}));m.position.x=o[2];sc.add(m);gs.push(m);const l=lab(o[3],'#ffffff');l.position.set(o[2]-.7,-1.9,0);sc.add(l)});
+const sh=new THREE.Mesh(new THREE.SphereGeometry(3.7*.36,24,16),new THREE.MeshBasicMaterial({color:0xffd36e,wireframe:true,transparent:true,opacity:.35}));sh.position.x=3.4;sc.add(sh);
+return t=>gs.forEach((m,i)=>m.rotation.y=t*.3+i)},9,1.4);
+/* keyboard / page counter */
+function pnu(){$('#pn').textContent=String(names.indexOf(cur)+1).padStart(2,'0')+' / '+String(names.length).padStart(2,'0')}
+addEventListener('hashchange',pnu);pnu();
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const i=names.indexOf(cur);if(e.key==='ArrowRight'&&i<names.length-1)location.hash='#'+names[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash='#'+names[i-1]});
+})();
+
+/* ===== sky map, Kepler calc, presentation mode, languages ===== */
+(function(){
+const sk=$('#sky'),sx=sk.getContext('2d'),SO={ec:1,gal:1,ps:1,ru:1},D=Math.PI/180;let hv=null;
+window.drawSkyX=function(){drawSky()};function drawSky(){const W=sk.width,H=sk.height,X=r=>(1-r/360)*W,Y=d=>(90-d)/180*H;sx.fillStyle='#03050c';sx.fillRect(0,0,W,H);sx.font='11px system-ui';sx.lineWidth=1;sx.strokeStyle='rgba(120,140,220,.15)';sx.fillStyle='#e6e8f3';
+for(let r=0;r<=360;r+=30){sx.beginPath();sx.moveTo(X(r),0);sx.lineTo(X(r),H);sx.stroke();if(r<360)sx.fillText((r/15)+'h',X(r)-16,H-4)}
+for(let d=-60;d<=60;d+=30){sx.beginPath();sx.moveTo(0,Y(d));sx.lineTo(W,Y(d));sx.stroke();sx.fillText(d+'°',4,Y(d)-3)}
+if(SO.ps){sx.fillStyle='rgba(110,231,255,.09)';sx.fillRect(0,Y(90),W,Y(-30)-Y(90));sx.strokeStyle='rgba(110,231,255,.6)';sx.strokeRect(1,Y(90)+1,W-2,Y(-30)-Y(90)-1)}
+if(SO.ru){sx.fillStyle='rgba(179,136,255,.12)';sx.fillRect(0,Y(5),W,Y(-65)-Y(5));sx.strokeStyle='rgba(179,136,255,.7)';sx.strokeRect(1,Y(5),W-2,Y(-65)-Y(5))}
+if(SO.ec){sx.strokeStyle='#ffd36e';sx.lineWidth=2;sx.beginPath();for(let r=0;r<=360;r+=2){const d=Math.atan(Math.tan(23.44*D)*Math.sin(r*D))/D;r?sx.lineTo(X(r),Y(d)):sx.moveTo(X(r),Y(d))}sx.stroke();sx.lineWidth=1}
+if(SO.gal){sx.fillStyle='rgba(200,210,255,.55)';for(let l=0;l<360;l+=1){const a=(122.932-l)*D,d=Math.asin(.89*Math.cos(a))/D;let r=192.859+Math.atan2(Math.sin(a),-.4559*Math.cos(a))/D;r=((r%360)+360)%360;sx.fillRect(X(r),Y(d),2,2)}}
+sx.font='12px system-ui';let ly=18;[['ec','#ffd36e','эклиптика'],['gal','#c8d2ff','Құс жолы жазықтығы'],['ps','#6ee7ff','Pan-STARRS1'],['ru','#b388ff','Rubin (≈)']].forEach(k=>{if(SO[k[0]]){sx.fillStyle=k[1];sx.fillText('■ '+k[2],W-150,ly);ly+=16}});
+(window.MP||[]).forEach(p=>{const px=X(p[0]*15),py=Y(p[1]);sx.strokeStyle='#ffffff';sx.lineWidth=2;sx.beginPath();sx.moveTo(px-6,py);sx.lineTo(px+6,py);sx.moveTo(px,py-6);sx.lineTo(px,py+6);sx.stroke();sx.lineWidth=1});
+if(hv){sx.strokeStyle='rgba(255,255,255,.5)';sx.beginPath();sx.moveTo(hv[0],0);sx.lineTo(hv[0],H);sx.moveTo(0,hv[1]);sx.lineTo(W,hv[1]);sx.stroke()}}
+sk.addEventListener('pointermove',e=>{const r=sk.getBoundingClientRect(),W=sk.width,H=sk.height;hv=[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];$('#skp').textContent='RA '+((1-hv[0]/W)*24).toFixed(1)+'ʰ · Dec '+(90-hv[1]/H*180).toFixed(0)+'°';drawSky()});
+sk.addEventListener('pointerleave',()=>{hv=null;drawSky()});
+$$('[data-k]').forEach(b=>b.onclick=()=>{SO[b.dataset.k]^=1;b.classList.toggle('alt',!SO[b.dataset.k]);sfx.click();drawSky()});
+addEventListener('hashchange',()=>{if(cur==='search')drawSky()});if(cur==='search')drawSky();
+/* Kepler */
+const kr=$('#kr');function kc(){const a=+kr.value,m=a*8.317;$('#ka').textContent=a;$('#ky').textContent=Math.round(Math.pow(a,1.5)).toLocaleString('en')+' жыл';$('#kv').textContent=(29.78/Math.sqrt(a)).toFixed(2)+' км/с';$('#kl').textContent=(m/60).toFixed(1)+' сағ ('+(m/1440).toFixed(1)+' тәул.)';$('#kn').textContent='×'+(Math.pow(a,1.5)/164.8).toFixed(1);window.fixUI&&fixUI()}kr.oninput=kc;kc();
+/* presentation mode */
+const NT={home:'Кіріспе: жоба мақсаты; Planet X — расталмаған гипотеза екенін бірден айту. 2D/3D орбита көріністерін көрсету.',history:'Нептуннан Плутонға, Лоуэллден Батыгин–Браунға дейінгі тарих. Кестеде екі гипотезаның айырмашылығын атап өту.',physics:'Масса, қашықтық, период: Кеплер заңы. Калькулятор, 3D қима және өлшем салыстыруын көрсету.',evidence:'ETNO топтасуы және анти-туралану. 3D көріністі айналдыру. Скептиктердің пікірін міндетті түрде айту.',search:'Неге инфрақызыл: 1/r⁴ және 1/r². Калькулятор, аспан картасы, IRAS пен AKARI салыстыруы.',game:'Томбо әдісі — blink-компаратор. Аудиторияға ойнатып көрсету.',sources:'Қорытынды: гипотеза расталмаған. Дәлелдер таразысы, әдебиеттер, сұрақтарға жауап.'};
+const pt=document.createElement('div'),nt=document.createElement('div'),pm=$('#pm');pt.id='pt';nt.id='nt';document.body.append(pt,nt);let ti=null,t0=0;
+const nu=()=>{nt.textContent=''+(NT[cur]||'')},tm=()=>{const s=((Date.now()-t0)/1000)|0;pt.textContent=''+String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function pres(on){document.body.classList.toggle('pres',on);pm.textContent=on?'Шығу':'Презентация';if(on){t0=Date.now();tm();ti=setInterval(tm,1000);nu();try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}}else{clearInterval(ti);document.body.classList.remove('notes');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}}
+const isP=()=>document.body.classList.contains('pres');pm.onclick=()=>{sfx.click();pres(!isP())};
+addEventListener('hashchange',nu);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&isP())pres(false)});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='f')pres(!isP());else if(k==='n'&&isP()){document.body.classList.toggle('notes');nu()}else if(k==='escape'&&isP())pres(false)});
+/* languages */
+const RU=["Пропустить ›", "Путешествие на край Солнечной системы", "нажмите, чтобы пропустить", "Главная", "История", "Описание", "Доказательства", "Физика поиска", "Игра", "Источники", null, null, "Лицей «Білім-Инновация», Есик · Научный проект · 2026", "Гипотеза девятой планеты", "Прячется ли на краю Солнечной системы невидимый гигант? Гравитация, инфракрасное излучение и 23-летние архивные данные — всё ищет ответ на этот вопрос.", "Начать путешествие", "Играть", "Солнечная система в движении", "Расстояния в логарифмическом масштабе. Пунктирный эллипс — предполагаемая орбита Planet X (a≈500 а.е., e≈0,4).", "3D: Солнечная система и орбита Planet X", "Автовращение", "◎ Фокус на Planet X", "Вращайте мышью (или пальцем). Расстояния сжаты (d<sup>0,42</sup>), время движения условное. Наклон орбиты показан для иллюстрации.", "а.е. — кандидат IRAS–AKARI", "лет между наблюдениями", "° — наклон оси Солнца", "M⊕ — верхняя оценка массы", "Цель проекта", "Проанализировать происхождение гипотезы Planet X, её предполагаемые физические и орбитальные характеристики, влияние на далёкие транснептуновые объекты и физические основы её поиска в дальнем инфракрасном диапазоне. Планета пока не подтверждена прямым снимком, поэтому рассматривается строго как <b>гипотеза</b>.", "История идеи", "Временная шкала:", "Воспроизвести", "Открытие Нептуна", "После открытия Урана Гершелем заметили, что его орбита отклоняется от закона Ньютона. Леверье произвёл расчёт, и Галле 23 сентября 1846 года нашёл Нептун в предсказанной точке.", "Лоуэлл и «Planet X»", "Персиваль Лоуэлл начал поиски девятой планеты. «X» — неизвестная величина. В 1915 году он предсказал массу ~7 M⊕, расстояние 43 а.е. и период ~282 года.", "Открытие Плутона", "18 февраля Клайд Томбо с помощью блинк-компаратора нашёл слабый движущийся объект в области созвездия Близнецов. Плутон долго считался девятой планетой.", "Закрытие предсказания Лоуэлла", "После открытия Харона масса Плутона оказалась равной 0,0022 массы Земли. В 1989 году Voyager 2 уточнил массу Нептуна, а в 1993 году Стэндиш показал, что «аномалии» Урана исчезли.", "Плутон — карликовая планета", "После открытия Эриды МАС (IAU) поставил планетам три условия: обращаться вокруг Солнца, иметь сферическую форму, очистить окрестности орбиты. Плутон не выполнил последнее.", "Батыгин и Браун: Planet Nine", "Учёные Caltech показали, что орбиты Седны, 2012 VP113 и ещё четырёх объектов сгруппированы в одном направлении; вероятность случайности — менее 0,007%.", "Кандидат IRAS–AKARI", "Phan, Goto и коллеги обнаружили инфракрасный источник, сместившийся за 23 года, на расстоянии ~630 а.е. Требуется подтверждение.", "Историческая Planet X и современная Planet Nine", "Параметр", "Лоуэлл (1915)", "Батыгин–Браун (2016)", "Обоснование", "Аномалии Урана/Нептуна", "Группировка орбит ETNO", "Масса", "Расстояние", "~43 а.е.", "300–700 а.е.", "Период", "~282 года", "10 000–20 000 лет", "Статус", "Опровергнута", "Активно изучается", "Предполагаемые характеристики", "Масса", "5–10 M⊕ ≈ (3,0–6,0)·10²⁵ кг. Класс «суперземли» / малого ледяного гиганта: заполняет пробел между Землёй и Ураном (14,5 M⊕).", "Расстояние", "Большая полуось 300–700 а.е. Свет Солнца идёт 2–4 суток. Voyager 1 (~170 а.е.) в 2–4 раза ближе.", "Период", "3-й закон Кеплера: T = a<sup>3/2</sup> ≈ 10 000–20 000 лет. Для a = 630 а.е. T ≈ 15 813 лет.", "Температура", "От солнечного света лишь ~12 К, но за счёт внутреннего тепла реальная эффективная температура ~35–50 К.", "Калькулятор Кеплера", "Большая полуось a:", "а.е.", "орбитальный период T = a<sup>3/2</sup>", "скорость на круговой орбите", "время прохождения света от Солнца", "во сколько раз дольше периода Нептуна", "Внутреннее строение", "<b style=\"color:var(--hot)\">Ядро</b> — силикаты и железо-никель, ~1–2 M⊕. <b style=\"color:var(--ac2)\">Ледяная мантия</b> — H₂O, NH₃, CH₄, ~65–75% массы. <b style=\"color:var(--ac)\">Атмосфера</b> — H₂ и He, ~10–20%.", "Радиус ~2,5–3,7 R⊕ (16 000–23 500 км), плотность 1,5–2,2 г/см³.", "3D-разрез (схема)", "Сравнение", "Земля", "Нептун", "Масса (M⊕)", "Радиус (R⊕)", "1 а.е.", "30,1 а.е.", "1 год", "164,8 года", "10–20 тыс. лет", "Эксцентриситет", "Температура", "255 К", "55 К", "35–50 К", "Сравнение размеров (3D)", "Радиусы в масштабе: Земля — 1, Нептун — 3,88, Planet X — 2,5–3,7 R⊕ (жёлтая сетка — верхняя граница неопределённости).", "Шкала расстояний: от Солнца до Planet X", "Начать полёт", "Логарифмическая шкала. Время прохождения света и полёта Voyager 1 рассчитано (скорость Voyager 1 ≈3,6 а.е./год, принята постоянной). Жёлтая полоса — предполагаемое расстояние Planet X (300–700 а.е.).", "Гравитационные свидетельства", "Перигелии ETNO за Нептуном превышают 30–40 а.е., поэтому Нептун на них не влияет. Но их орбиты сгруппированы в одном направлении.", "Жёлтый — Planet X (противоположное направление, анти-выравнивание); голубой — орбиты ETNO. Орбиты медленно «дышат».", "3D: Группировка орбит ETNO в пространстве", "Линейный масштаб (1 единица ≈ 55 а.е.), шаг сетки ≈ 140 а.е., сетка — плоскость эклиптики. Голубой — орбиты ETNO и направления их перигелиев; жёлтый — предполагаемая орбита Planet X и противоположное направление (иллюстрация).", "Измени орбиту Planet X", "Большая полуось a, а.е.:", "Эксцентриситет e:", "Наклон i:", "Объект", "a (а.е.)", "q (а.е.)", "Q (а.е.)", "90377 Седна", "Лелеакухонуа", "1. Группировка", "Долгота перигелия лежит в одном секторе (ϖ ≈ 25°–118°). Без гигантской планеты это бы рассеялось за несколько сотен миллионов лет.", "2. Анти-выравнивание", "В соответствии с секулярным резонансом перигелии ETNO расположены противоположно Planet X (180°).", "3. Наклон оси Солнца", "Момент силы планеты в 5–10 M⊕ может наклонить экватор Солнца на 6° (Bailey, Batygin, Brown, 2016).", "4. Перпендикулярные орбиты", "Объекты с i ≈ 60°–110°, такие как Нику и Драку, объясняются механизмом Козаи–Лидова.", "Что говорят скептики?", "Группа Напье и Лоулера считает, что группировка может быть эффектом наблюдательной выборки (selection bias). Батыгин и Браун пересчитали и показали, что группировка отличается от случайной с достоверностью 99,6%. В 2024 году поиск Pan-STARRS1 проверил 78% пространства параметров и исключил ближние области, а далёкие и слабые области остались открытыми.", "Альтернативные объяснения", "Взаимное притяжение далёких объектов", "В работах Madigan &amp; McCourt (2016) и Sefilian &amp; Touma (2019) предложено, что группировку может объяснить собственная гравитация диска далёких ледяных тел, то есть Planet X не требуется.", "Первичная чёрная дыра", "Scholtz &amp; Unwin (2020) предположили, что на месте Planet Nine может быть первичная чёрная дыра массой в несколько масс Земли и размером в несколько сантиметров. Это дополнительная гипотеза, проверить её наблюдениями трудно.", "Какой ответ верный?", "Решающий довод — прямое наблюдение. Если Planet X найдут, гипотеза подтвердится; если нет, альтернативы усилятся.", "Ни одна из этих альтернатив пока не подтверждена решающим образом.", "Почему инфракрасный диапазон?", "Видимый свет, отражаясь от планеты, ослабевает дважды (1/r⁴). Собственное тепловое излучение ослабевает лишь один раз (1/r²).", "Интерактивный калькулятор", "Стефан–Больцман", "L = 4πR²σT⁴. Внутреннее тепло постоянно, поэтому инфракрасный поток убывает по закону 1/r².", "Закон Вина", "λmax = b/T = 2898 мкм·К / (35–50 К) ≈ 58–83 мкм — дальний инфракрасный диапазон.", "Почему из космоса?", "Водяной пар и CO₂ поглощают излучение 30–300 мкм, поэтому нужны охлаждаемые космические телескопы.", "Карта неба (схема)", "эклиптика", "плоскость Млечного Пути", "Rubin (приблизительно)", "Экваториальные координаты (RA/Dec). Эклиптика и плоскость Галактики рассчитаны; зоны обзора Pan-STARRS1 (Dec &gt; −30°) и Rubin (примерно Dec −65°…+5°) приблизительны, схематичны. Точное положение Planet X неизвестно, поэтому на карте оно не показано.", "IRAS и AKARI", "Запуск", "Зеркало", "57 см", "68,5 см", "Длина волны", "60, 100 мкм", "65, 90, 140, 160 мкм", "Разрешение", "Стационарные источники за 23 года не сдвигаются, а планета на 300–700 а.е. сместится на ~42–70′ (0,7°–1,1°). Парное сопоставление указало кандидата на ~630 а.е., что подтверждается 6-месячными двойными наблюдениями AKARI.", "Следующий шаг — прямое подтверждение с помощью Vera Rubin (8,4 м, 3,2 гигапикселя), Subaru и JWST.", "Блинк-компаратор: найди Planet X!", "Клайд Томбо нашёл Плутон именно так. Два кадра (IRAS 1983 и AKARI 2006) сменяют друг друга. Нажмите на единственную сдвинувшуюся точку. С ростом уровня смещение уменьшается.", "ИК-сканер", "Викторина", null, "Источники и выводы", "Весы аргументов", "Аргументы в пользу гипотезы", "наблюдение", "модель", "Анти-выравнивание ETNO", "Наклон оси Солнца ~6°", "Перпендикулярные орбиты, как у Нику и Драку", "не подтверждено", "Кандидат IRAS–AKARI (~630 а.е.)", "Возражения и открытые вопросы", "открыто", "Группировка может быть эффектом наблюдательной выборки", "Pan-STARRS1 проверил 78% пространства параметров; далёкие и слабые области остались", "Прямого снимка пока нет", "Кандидату нужно независимое подтверждение", "Наблюдение — измерено; модель — теоретический расчёт; не подтверждено — независимого подтверждения нет. Это упорядочивание аргументов, а не количественная оценка.", "Заключение", "Planet X — не подтверждённая планета, а научная гипотеза. В её пользу говорят группировка орбит, наклон оси Солнца и кандидат IRAS–AKARI; против — наблюдательная выборка. Окончательный ответ даст прямая съёмка.", "Вопросы и ответы", "Почему её называют «Planet X»?", "«X» — неизвестная величина. Так Лоуэлл назвал неизвестную девятую планету; современный вариант называют также Planet Nine.", "Почему её до сих пор не нашли?", "Она очень далека (300–700 а.е.) и слаба: отражённый видимый свет ослабевает по закону 1/r⁴. Pan-STARRS1 проверил 78% пространства параметров, а далёкие и слабые области остались открытыми.", "Почему Плутон не планета?", "В 2006 году МАС поставил планетам три условия: обращаться вокруг Солнца, иметь сферическую форму и очистить окрестности орбиты. Плутон не выполнил последнее.", "В чём разница между Planet X и Planet Nine?", "Лоуэлл (1915) предсказывал массу ~7 M⊕ и расстояние ~43 а.е.; Батыгин и Браун (2016) оценивают 5–10 M⊕ и 300–700 а.е.", "Почему её ищут в инфракрасном диапазоне?", "Собственное тепловое излучение ослабевает по закону 1/r², а при температуре ~35–50 К пик излучения приходится на ~58–83 мкм, то есть в дальний инфракрасный диапазон.", "Почему искать нужно из космоса?", "Может ли группировка ETNO быть случайной?", "Батыгин и Браун оценили вероятность случайности менее чем в 0,007%. Скептики (Напье, Лоулер) считают, что это может быть эффект наблюдательной выборки.", "Подтверждён ли кандидат IRAS–AKARI?", "Нет. Кандидата нашли как источник, сместившийся за 23 года на расстоянии ~630 а.е.; для подтверждения нужны Vera Rubin, Subaru и JWST.", "За сколько лет планета обходит Солнце?", "10 000–20 000 лет. Точный расчёт можно увидеть в «Калькуляторе Кеплера».", "Как это связано с наклоном оси Солнца?", "Что доказывает этот проект?", "Проект анализирует Planet X не как подтверждённую планету, а как научную гипотезу; окончательный ответ даст только прямая съёмка.", "Литература", "Научный руководитель: Дархан Жакенов · город Есик, 2026", "Planet X · Космическая физика и астрофизика", "Создай свою планету", "Масса, M⊕:", "Радиус, R⊕:", "Альбедо:", "Расстояние, а.е.:", "Эффективная температура, К:", "ускорение свободного падения", "вторая космическая скорость", "средняя плотность", "видимая звёздная величина (отражённый свет)", "длина волны пика излучения", "Увидят ли Pan-STARRS1 · Rubin?", "Приближение: звёздная величина рассчитана по стандартной H-формуле (без фазы); пределы приблизительные: Pan-STARRS1 ≈22, один снимок Rubin ≈24,5, 10 лет ≈27,5.", "Каждая планета «играет» ноту по своему периоду: чем короче период, тем выше и чаще звук. Низкий гул — Planet X.", "Ослабление света с расстоянием", "Нормированный поток (при 1 а.е. = 1). Голубой — отражённый свет (1/r⁴), жёлтый — тепловое излучение (1/r²).", "Симуляция поиска Rubin", "Год:", "Запустить симуляцию", "Демонстрация: 700 случайных положений на орбите вблизи эклиптики. Зелёный — найдено, жёлтый — в зоне Rubin, но слишком слабо, серый — вне зоны. Звёздная величина планеты берётся из блока «Создай свою планету»; рост глубины Rubin — приближённая модель.", "Достижения", "Голосование аудитории", "Как вы думаете, существует ли Planet X на самом деле?", "Начало защиты", "Конец защиты", "Да", "Нет", "Не знаю", "голосов", "Живое голосование здесь недоступно: оно работает по опубликованной ссылке для вошедших в систему участников.", "Проверенные источники", "Копировать BibTeX", "Скачать .bib", "✕ Закрыть", "Доступность", "◐ Высокий контраст", "Светлая тема", "Меньше движения", "Сбросить", "Печать", "предполагаемая масса", "предполагаемое расстояние", "лет — орбитальный период", "вероятность случайности кластеризации", "Planet X пока не подтверждена прямым снимком: это научная гипотеза. В её пользу: кластеризация орбит ETNO, наклон оси Солнца и кандидат IRAS–AKARI. Против: эффект наблюдательной выборки.", "Ссылка на сайт", "Отсканируйте QR-код, чтобы открыть сайт.", "Лицей «Білім-Инновация», Есик · Научный проект · 2026", "Сравнение с другими гипотезами", "Гипотеза", "Год", "Красный или коричневый карлик — спутник Солнца, объясняющий периодичность массовых вымираний", "Теории вымираний были в основном опровергнуты ещё до WISE", "Газовый гигант массой с Юпитер в облаке Оорта (для объяснения аномалий орбит комет)", "WISE (Luhman, 2014): тела крупнее Юпитера до 26 000 а.е. нет", "Planet X (Лоуэлл)", "Активно изучается, не подтверждена", "По данным WISE, тела размером с Сатурн до 10 000 а.е. и крупнее Юпитера до 26 000 а.е. нет (NASA/JPL, 2014).", "Сообщение NASA", "Механизм кластеризации (схематичная модель)", "Начать заново", "Игрушечная модель (типа Адлера): при наличии Planet X направления перигелиев «захватываются» в устойчивое направление, без неё медленно разбегаются. Это не настоящий N-body расчёт, а лишь иллюстрация идеи.", "＋ Поставить точку", "Очистить", "🃏 Флэшкарты", "Перевернуть", "Далее", "Перемешать", "Спроси о Planet X", "Почему Planet X до сих пор не найдена?", "Спросить", "Отчёт о защите"],EN=["Skip ›", "A journey to the edge of the Solar System", "click to skip", "Home", "History", "Profile", "Evidence", "Search physics", "Game", "Sources", null, null, "Bilim-Innovation Lyceum, Esik · Science project · 2026", "The Ninth Planet Hypothesis", "Is an invisible giant hiding at the edge of the Solar System? Gravity, infrared light and 23 years of archival data all search for the answer.", "Start the journey", "Play", "The Solar System in Motion", "Distances are on a logarithmic scale. The dashed ellipse is the predicted orbit of Planet X (a≈500 AU, e≈0.4).", "3D: The Solar System and the Planet X Orbit", "Auto-rotate", "◎ Focus on Planet X", "Drag with the mouse (or a finger) to rotate. Distances are compressed (d<sup>0.42</sup>) and the motion time is arbitrary. The orbit inclination is illustrative.", "AU — IRAS–AKARI candidate", "years between observations", "° — solar obliquity", "M⊕ — upper mass estimate", "Project goal", "To analyse the origin of the Planet X hypothesis, its predicted physical and orbital properties, its influence on distant trans-Neptunian objects, and the physical basis for searching for it in the far infrared. The planet has not yet been confirmed by a direct image, so it is treated strictly as a <b>hypothesis</b>.", "History of the idea", "Timeline:", "Play", "The discovery of Neptune", "After Herschel discovered Uranus, its orbit was seen to deviate from Newton’s law. Le Verrier did the calculation, and on 23 September 1846 Galle found Neptune at the predicted position.", "Lowell and “Planet X”", "Percival Lowell began the search for a ninth planet. “X” stands for an unknown quantity. In 1915 he predicted a mass of ~7 M⊕, a distance of 43 AU and a period of ~282 years.", "The discovery of Pluto", "On 18 February Clyde Tombaugh used a blink comparator to find a faint moving object in the region of the constellation Gemini. Pluto was long regarded as the ninth planet.", "The Lowell prediction is closed", "After Charon was discovered, Pluto’s mass turned out to be 0.0022 of Earth’s. In 1989 Voyager 2 refined Neptune’s mass, and in 1993 Standish showed that the Uranus “anomalies” had vanished.", "Pluto becomes a dwarf planet", "After Eris was discovered, the IAU set three conditions for a planet: orbit the Sun, be spherical, and clear the neighbourhood of its orbit. Pluto failed the last one.", "Batygin and Brown: Planet Nine", "Caltech scientists showed that the orbits of Sedna, 2012 VP113 and four more objects cluster in one direction; the chance of this being random is below 0.007%.", "The IRAS–AKARI candidate", "Phan, Goto and colleagues found an infrared source that moved over 23 years, at a distance of ~630 AU. Confirmation is still needed.", "Historical Planet X vs. modern Planet Nine", "Parameter", "Lowell (1915)", "Batygin–Brown (2016)", "Basis", "Uranus/Neptune anomalies", "Clustering of ETNO orbits", "Mass", "Distance", "~43 AU", "300–700 AU", "Period", "~282 years", "10,000–20,000 years", "Status", "Ruled out", "Actively studied", "Predicted properties", "Mass", "5–10 M⊕ ≈ (3.0–6.0)·10²⁵ kg. A “super-Earth” / small ice-giant class: it fills the gap between Earth and Uranus (14.5 M⊕).", "Distance", "Semi-major axis 300–700 AU. Sunlight takes 2–4 days to arrive. Voyager 1 (~170 AU) is 2–4 times closer.", "Period", "Kepler’s third law: T = a<sup>3/2</sup> ≈ 10,000–20,000 years. For a = 630 AU, T ≈ 15,813 years.", "Temperature", "Sunlight alone gives only ~12 K, but thanks to internal heat the actual effective temperature is ~35–50 K.", "Kepler calculator", "Semi-major axis a:", "AU", "orbital period T = a<sup>3/2</sup>", "speed on a circular orbit", "light travel time from the Sun", "times longer than Neptune’s period", "Internal structure", "<b style=\"color:var(--hot)\">Core</b> — silicates and iron-nickel, ~1–2 M⊕. <b style=\"color:var(--ac2)\">Icy mantle</b> — H₂O, NH₃, CH₄, ~65–75% of the mass. <b style=\"color:var(--ac)\">Atmosphere</b> — H₂ and He, ~10–20%.", "Radius ~2.5–3.7 R⊕ (16,000–23,500 km), density 1.5–2.2 g/cm³.", "3D cutaway (schematic)", "Comparison", "Earth", "Neptune", "Mass (M⊕)", "Radius (R⊕)", "1 AU", "30.1 AU", "1 year", "164.8 years", "10–20 thousand years", "Eccentricity", "Temperature", "255 K", "55 K", "35–50 K", "Size comparison (3D)", "Radii to scale: Earth — 1, Neptune — 3.88, Planet X — 2.5–3.7 R⊕ (yellow wireframe — upper bound of the uncertainty range).", "Distance scale: from the Sun to Planet X", "Start the flight", "Logarithmic scale. Light and Voyager 1 travel times are calculated (Voyager 1 speed ≈3.6 AU/yr, assumed constant). The yellow band is the predicted distance of Planet X (300–700 AU).", "Gravitational evidence", "The perihelia of ETNOs beyond Neptune exceed 30–40 AU, so Neptune does not affect them. Yet their orbits cluster in one direction.", "Yellow — Planet X (opposite direction, anti-alignment); cyan — ETNO orbits. The orbits slowly “breathe”.", "3D: Clustering of ETNO orbits in space", "Linear scale (1 unit ≈ 55 AU), grid step ≈ 140 AU, the grid is the ecliptic plane. Cyan — ETNO orbits and their perihelion direction; yellow — the predicted Planet X orbit and the opposite direction (illustration).", "Change the Planet X orbit", "Semi-major axis a, AU:", "Eccentricity e:", "Inclination i:", "Object", "a (AU)", "q (AU)", "Q (AU)", "90377 Sedna", "Leleākūhonua", "1. Clustering", "The longitudes of perihelion lie in one sector (ϖ ≈ 25°–118°). Without a giant planet this would disperse within a few hundred million years.", "2. Anti-alignment", "Following the secular resonance, ETNO perihelia lie opposite Planet X (180°).", "3. Solar obliquity", "The torque of a 5–10 M⊕ planet can tilt the Sun’s equator by 6° (Bailey, Batygin, Brown, 2016).", "4. Perpendicular orbits", "Objects with i ≈ 60°–110°, such as Niku and Drac, are explained by the Kozai–Lidov mechanism.", "What do skeptics say?", "The Napier and Lawler group argues the clustering may be an observational selection bias. Batygin and Brown recalculated and showed that the clustering differs from chance at 99.6% confidence. In 2024 a Pan-STARRS1 search covered 78% of the parameter space and ruled out the nearer regions, while distant, faint regions remain open.", "Alternative explanations", "Mutual attraction of distant objects", "Madigan &amp; McCourt (2016) and Sefilian &amp; Touma (2019) proposed that the clustering could be explained by the self-gravity of a disk of distant icy bodies, so Planet X would not be needed.", "A primordial black hole", "Scholtz &amp; Unwin (2020) suggested that Planet Nine could instead be a primordial black hole of a few Earth masses and a few centimetres in size. This is an additional hypothesis that is hard to test by observation.", "Which answer is right?", "The deciding evidence is direct observation. If Planet X is found, the hypothesis is confirmed; if not, the alternatives gain strength.", "None of these alternatives has been decisively confirmed yet.", "Why infrared?", "Visible light reflected from the planet fades twice (1/r⁴). Its own thermal emission fades only once (1/r²).", "Interactive calculator", "Stefan–Boltzmann", "L = 4πR²σT⁴. The internal heat is constant, so the infrared flux falls off as 1/r².", "Wien’s law", "λmax = b/T = 2898 µm·K / (35–50 K) ≈ 58–83 µm — the far-infrared range.", "Why from space?", "Water vapour and CO₂ absorb radiation at 30–300 µm, so cooled space telescopes are needed.", "Sky map (schematic)", "ecliptic", "Milky Way plane", "Rubin (approx.)", "Equatorial coordinates (RA/Dec). The ecliptic and the Galactic plane are calculated; the Pan-STARRS1 (Dec &gt; −30°) and Rubin (roughly Dec −65°…+5°) survey areas are approximate and schematic. The exact position of Planet X is unknown, so it is not shown on the map.", "IRAS and AKARI", "Launch", "Mirror", "57 cm", "68.5 cm", "Wavelength", "60, 100 µm", "65, 90, 140, 160 µm", "Resolution", "Stationary sources do not move in 23 years, while a planet at 300–700 AU would shift by ~42–70′ (0.7°–1.1°). Pair matching pointed to a candidate at ~630 AU, supported by AKARI’s 6-month double observations.", "The next step is direct confirmation with Vera Rubin (8.4 m, 3.2 gigapixels), Subaru and JWST.", "Blink comparator: find Planet X!", "This is exactly how Clyde Tombaugh found Pluto. Two frames (IRAS 1983 and AKARI 2006) alternate. Click the single point that moved. The shift gets smaller as the level rises.", "IR scanner", "Quiz", null, "Sources and conclusion", "Weighing the arguments", "Arguments for the hypothesis", "observation", "model", "ETNO anti-alignment", "Solar obliquity of ~6°", "Perpendicular orbits like those of Niku and Drac", "unconfirmed", "IRAS–AKARI candidate (~630 AU)", "Objections and open questions", "open", "The clustering may be an observational selection effect", "Pan-STARRS1 covered 78% of the parameter space; distant, faint regions remain", "There is no direct image yet", "The candidate needs independent confirmation", "Observation — measured; model — theoretical calculation; unconfirmed — no independent confirmation. This organises the arguments; it is not a numerical score.", "Conclusion", "Planet X is not a confirmed planet but a scientific hypothesis. In its favour: the clustering of orbits, the tilt of the Sun’s axis and the IRAS–AKARI candidate; against it: observational selection. The final answer will come from direct imaging.", "Questions and answers", "Why is it called “Planet X”?", "“X” stands for an unknown quantity. This is what Lowell called the unknown ninth planet; the modern version is also called Planet Nine.", "Why has it not been found yet?", "It is very distant (300–700 AU) and faint: reflected visible light fades as 1/r⁴. Pan-STARRS1 covered 78% of the parameter space, and distant, faint regions remain open.", "Why is Pluto not a planet?", "In 2006 the IAU set three conditions for a planet: orbit the Sun, be spherical, and clear the neighbourhood of its orbit. Pluto failed the last one.", "What is the difference between Planet X and Planet Nine?", "Lowell (1915) predicted a mass of ~7 M⊕ and a distance of ~43 AU; Batygin and Brown (2016) estimate 5–10 M⊕ and 300–700 AU.", "Why search for it in the infrared?", "Its own thermal emission fades as 1/r², and at ~35–50 K the emission peaks at ~58–83 µm, i.e. in the far infrared.", "Why search from space?", "Can the ETNO clustering be a coincidence?", "Batygin and Brown estimated the chance of coincidence at below 0.007%. Skeptics (Napier, Lawler) think it may be an observational selection effect.", "Has the IRAS–AKARI candidate been confirmed?", "No. The candidate was found as a source that moved over 23 years at ~630 AU; confirmation requires Vera Rubin, Subaru and JWST.", "How long does the planet take to orbit the Sun?", "10,000–20,000 years. You can see the exact calculation in the “Kepler calculator”.", "How does it relate to the Sun’s tilt?", "What does this project prove?", "The project analyses Planet X not as a confirmed planet but as a scientific hypothesis; only direct imaging will give the final answer.", "References", "Scientific supervisor: Darkhan Zhakenov · Esik, 2026", "Planet X · Space physics and astrophysics", "Build your own planet", "Mass, M⊕:", "Radius, R⊕:", "Albedo:", "Distance, AU:", "Effective temperature, K:", "surface gravity", "escape velocity", "mean density", "apparent magnitude (reflected light)", "peak emission wavelength", "Can Pan-STARRS1 · Rubin see it?", "Approximation: the magnitude uses the standard H formula (no phase angle); limits are approximate: Pan-STARRS1 ≈22, a single Rubin visit ≈24.5, 10 years ≈27.5.", "Each planet “plays” a note according to its period: the shorter the period, the higher and more frequent the sound. The low drone is Planet X.", "How light fades with distance", "Normalised flux (1 AU = 1). Cyan — reflected light (1/r⁴), yellow — thermal emission (1/r²).", "Rubin search simulation", "Year:", "Run the simulation", "Demonstration: 700 random orbital positions near the ecliptic. Green — found, yellow — inside the Rubin area but too faint, grey — outside it. The planet’s magnitude comes from the “Build your own planet” block; the growth of Rubin’s depth is an approximate model.", "Achievements", "Audience vote", "Do you think Planet X really exists?", "Start of the defence", "End of the defence", "Yes", "No", "Not sure", "votes", "Live voting is unavailable here: it works through the published link for signed-in participants.", "Verified sources", "Copy BibTeX", "Download .bib", "✕ Close", "Accessibility", "◐ High contrast", "Light theme", "Reduce motion", "Reset", "Print", "predicted mass", "predicted distance", "years — orbital period", "probability that the clustering is random", "Planet X has not yet been confirmed by a direct image: it is a scientific hypothesis. In its favour: the clustering of ETNO orbits, the Sun’s axial tilt and the IRAS–AKARI candidate. Against: observational selection.", "Site link", "Scan the QR code to open the site.", "Bilim-Innovation Lyceum, Esik · Science project · 2026", "Comparison with other hypotheses", "Hypothesis", "Year", "A red or brown dwarf companion of the Sun, proposed to explain the periodicity of mass extinctions", "The extinction theories were largely ruled out even before WISE", "A Jupiter-mass gas giant in the Oort cloud (to explain anomalies in comet orbits)", "WISE (Luhman, 2014): no body larger than Jupiter out to 26,000 AU", "Planet X (Lowell)", "Actively studied, unconfirmed", "According to WISE, there is no Saturn-sized body out to 10,000 AU and nothing larger than Jupiter out to 26,000 AU (NASA/JPL, 2014).", "NASA release", "Clustering mechanism (schematic model)", "Restart", "A toy (Adler-type) model: with Planet X the perihelion directions “lock” into a steady direction, without it they slowly spread out. This is not a real N-body calculation, only an illustration of the idea.", "＋ Add point", "Clear", "🃏 Flashcards", "Flip", "Next", "Shuffle", "Ask about Planet X", "Why hasn’t Planet X been found yet?", "Ask", "Defence report"],UD={'жыл':['лет','years'],'сағ':['ч','h'],'мин':['мин','min'],'тәул.':['сут.','days'],'км/с':['км/с','km/s'],'а.б.':['а.е.','AU'],'Қашықтық':['Расстояние','Distance'],'жарық':['свет','light'],'Перигелий':['Перигелий','Perihelion'],'афелий':['афелий','aphelion'],'период':['период','period'],'(1 а.б.-ге қарағанда)':['(относительно 1 а.е.)','(relative to 1 AU)'],'м/с²':['м/с²','m/s²'],'г/см³':['г/см³','g/cm³'],'мкм':['мкм','µm'],'есе':['раз','times'],'шағылған жарық':['отражённый свет','reflected light'],'жылулық':['тепловое излучение','thermal emission'],'Rubin тереңдігі':['глубина Rubin','Rubin depth'],'Rubin қамтыған үлес':['покрытие Rubin','Rubin coverage'],'табылған үлес':['доля найденных','found fraction']};
+window.ui=s=>{const L=+$('#lg').value;if(!L)return s;Object.keys(UD).sort((a,b)=>b.length-a.length).forEach(k=>{s=s.split(k).join(UD[k][L-1])});return s};
+window.fixUI=()=>['#ky','#kv','#kl','#xo','#dsr','#nbg1','#nbg2','#nbg3','#nbg5','#nbg6','#nro','#nlo','#ned','#nso'].forEach(q=>{const e=$(q);if(e)e.textContent=ui(e.textContent)});
+const TE=$$('[data-t]');TE.forEach(e=>e._o=e.innerHTML);
+$('#lg').onchange=e=>{const L=+e.target.value;document.documentElement.lang=['kk','ru','en'][L];TE.forEach(el=>{const i=+el.dataset.t,t=L===1?RU[i]:L===2?EN[i]:null;el.innerHTML=t||el._o});$$('abbr.g').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));if(L===0&&window.gloss)gloss();kc();window.xo&&xo();window.dd&&dd();$('#dsr').textContent=''};
+})();
+
+/* ===== orbit sliders, timeline, distance scale, glossary, TTS, print ===== */
+(function(){
+const D=Math.PI/180;
+function toast(t){let e=$('#ts');if(!e){e=document.createElement('div');e.id='ts';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',4500)}window.toast=toast;
+/* orbit sliders */
+const xa=$('#xa'),xe=$('#xe'),xi=$('#xi');
+function xo(){const a=+xa.value,e=+xe.value,i=+xi.value;$('#xav').textContent=a;$('#xev').textContent=e.toFixed(2);$('#xiv').textContent=i+'°';$('#xo').textContent='Перигелий q = '+Math.round(a*(1-e))+' а.б. · афелий Q = '+Math.round(a*(1+e))+' а.б. · период ≈ '+Math.round(Math.pow(a,1.5)).toLocaleString('en')+' жыл';window.fixUI&&fixUI();if(window.S2&&S2.setX)S2.setX(a,e,i*D)}
+[xa,xe,xi].forEach(x=>x.oninput=xo);xo();window.xo=xo;
+/* timeline */
+const ty=$('#tys'),tc=$$('.tl .card');tc.forEach(c=>c._y=+c.querySelector('.yr').textContent.slice(0,4));let tp=null;
+function tl(){const y=+ty.value;$('#tyv').textContent=y;let last=null;tc.forEach(c=>{const f=c._y>y;c.classList.toggle('fut',f);c.classList.remove('now');if(!f)last=c});last&&last.classList.add('now')}
+ty.oninput=tl;$('#typ').onclick=()=>{clearInterval(tp);sfx.click();if(+ty.value>=2026)ty.value=1781;tp=setInterval(()=>{ty.value=Math.min(2026,+ty.value+3);tl();if(+ty.value>=2026)clearInterval(tp)},60)};tl();
+/* distance scale */
+const dc=$('#ds'),dx=dc.getContext('2d'),LG=Math.log10,A0=LG(.3),A1=LG(1000),PN=[['Меркурий',.39],['Шолпан',.72],['Жер',1],['Марс',1.52],['Юпитер',5.2],['Сатурн',9.5],['Уран',19.2],['Нептун',30.1]];let dp=0,dr=0,dt0=0;
+const lt=d=>{const m=d*8.317;return m<60?m.toFixed(0)+' мин':m<1440?(m/60).toFixed(1)+' сағ':(m/1440).toFixed(1)+' тәул.'};
+function dd(){const W=dc.width,H=dc.height,X=d=>20+(LG(d)-A0)/(A1-A0)*(W-40),Y=H-60;dx.fillStyle='#03050c';dx.fillRect(0,0,W,H);dx.font='12px system-ui';
+dx.fillStyle='rgba(255,211,110,.16)';dx.fillRect(X(300),30,X(700)-X(300),Y-30);dx.fillStyle='#ffd36e';dx.fillText('Planet X (300–700 а.б.)',X(300)+6,48);
+dx.strokeStyle='#2a3566';dx.beginPath();dx.moveTo(20,Y);dx.lineTo(W-20,Y);dx.stroke();dx.fillStyle='#e6e8f3';
+[.3,1,10,100,1000].forEach(d=>{dx.beginPath();dx.moveTo(X(d),Y);dx.lineTo(X(d),Y+8);dx.stroke();dx.fillText(d+' а.б.',X(d)-14,Y+22)});
+PN.forEach((p,i)=>{dx.fillStyle='#8ccfe8';dx.beginPath();dx.arc(X(p[1]),Y,3.5,0,6.283);dx.fill();dx.fillStyle='#ffffff';dx.fillText(p[0],X(p[1])-16,Y-12-(i%2)*14)});
+dx.fillStyle='#ffffff';dx.beginPath();dx.moveTo(X(170),Y);dx.lineTo(X(170)-5,Y-14);dx.lineTo(X(170)+5,Y-14);dx.fill();dx.fillText('Voyager 1 (~170 а.б.)',X(170)-60,Y-22);
+if(dp>0){const d=Math.pow(10,A0+dp*(A1-A0));dx.strokeStyle='#fff';dx.beginPath();dx.moveTo(X(d),24);dx.lineTo(X(d),Y);dx.stroke();dx.fillStyle='#fff';dx.beginPath();dx.arc(X(d),Y,5,0,6.283);dx.fill();
+$('#dsr').textContent='Қашықтық '+d.toFixed(d<10?2:0)+' а.б. · жарық: '+lt(d)+' · Voyager 1: '+(d/3.586).toFixed(d<10?1:0)+' жыл';window.fixUI&&fixUI()}}
+function dstep(t){if(!dr)return;dp=Math.min(1,(t-dt0)/14000);dd();if(dp<1)requestAnimationFrame(dstep);else dr=0}
+window.dd=dd;$('#dsb').onclick=()=>{dr=1;dt0=performance.now();sfx.click();requestAnimationFrame(dstep)};dd();
+/* glossary */
+const GL={'ETNO':'Extreme Trans-Neptunian Objects: перигелийі өте алыс (30–40 а.б.-дан асатын) Нептуннан тыс нысандар.','перигелий':'Орбитаның Күнге ең жақын нүктесі.','афелий':'Орбитаның Күннен ең алыс нүктесі.','эклиптика':'Жердің Күн айналасындағы орбита жазықтығы.','эксцентриситет':'Орбитаның созылыңқылық дәрежесі (0 — шеңбер).','блинк-компаратор':'Екі түсірілімді кезек-кезек көрсетіп, қозғалған нысанды табатын құрал.','Козаи–Лидов':'Орбита көлбеуі мен эксцентриситеті арасындағы баяу алмасу тербелісі.','секулярлық резонанс':'Ұзақ мерзімді гравитациялық әсерден орбиталардың баяу өзгеруі.','инфрақызыл':'Көзге көрінбейтін жылу сәулесі.','а.б.':'Астрономиялық бірлік ≈ 150 млн км (Жер мен Күн арақашықтығы).'};
+function gloss(){$$('abbr.g').forEach(a=>a.replaceWith(document.createTextNode(a.textContent)));document.body.normalize();
+$$('.page').forEach(pg=>Object.keys(GL).forEach(k=>{const w=document.createTreeWalker(pg,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('h1,h2,h3,abbr,button,summary,canvas,select,label,a,.tag')?2:1});let n;while(n=w.nextNode()){const i=n.data.indexOf(k);if(i<0)continue;const r=n.splitText(i);r.splitText(k.length);const ab=document.createElement('abbr');ab.className='g';ab.dataset.g=GL[k];ab.tabIndex=0;r.parentNode.replaceChild(ab,r);ab.appendChild(r);break}}))}
+window.gloss=gloss;window.GLX=GL;gloss();
+/* print */
+$('#pdf').onclick=()=>{sfx.click();toast('Баспа терезесінде «PDF ретінде сақтау» таңдаңыз');setTimeout(()=>{try{print()}catch(e){}},500)};
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+/* text-to-speech */
+const tt=$('#tts');let sp=0;const sy=window.speechSynthesis;
+function stopS(){if(sy)sy.cancel();sp=0;tt.textContent='Оқу'}
+tt.onclick=()=>{sfx.click();if(!sy){toast('Бұл браузер дауыспен оқуды қолдамайды');return}if(sp){stopS();return}
+const L=+$('#lg').value,lc=['kk-KZ','ru-RU','en-US'][L],vs=sy.getVoices();let v=vs.find(x=>x.lang.toLowerCase().startsWith(lc.slice(0,2)));
+if(!v&&L===0){v=vs.find(x=>x.lang.startsWith('ru'));toast('Қазақ дауысы табылмады: орыс дауысымен оқылады, айтылуы сәл өзгеше болуы мүмкін')}
+const q=s=>[...$$('#p-'+cur+' '+s)];const tx=[].concat(...$$('#p-'+cur+' h1,#p-'+cur+' h2,#p-'+cur+' h3,#p-'+cur+' p').map(e=>e.textContent.trim().split(/(?<=[.!?])\s+/))).filter(s=>s.length>1);
+sy.cancel();sp=1;tt.textContent='Тоқтату';tx.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:lc;if(v)u.voice=v;u.rate=.95;if(i===tx.length-1)u.onend=()=>{sp=0;tt.textContent='Оқу'};sy.speak(u)})};
+addEventListener('hashchange',stopS);
+})();
+
+/* ===== planet builder, light graph, Rubin sim, sound, AR, a11y, achievements, vote, refs, poster ===== */
+(function(){
+const D=Math.PI/180,sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+/* planet builder */
+const bm=$('#nbm'),br=$('#nbr'),ba=$('#nba'),bd=$('#nbd'),bt=$('#nbt');
+function bc(){const M=+bm.value,R=+br.value,p=+ba.value,d=+bd.value,T=+bt.value;
+$('#nbmv').textContent=M;$('#nbrv').textContent=R.toFixed(1);$('#nbav').textContent=p.toFixed(2);$('#nbdv').textContent=d;$('#nbtv').textContent=T;
+const Dk=2*R*6371,H=-5*Math.log10(Dk*Math.sqrt(p)/1329),V=H+5*Math.log10(d*(d-1)),ok=x=>V<x?'✓':'✗';
+$('#nbg1').textContent=(9.81*M/(R*R)).toFixed(1)+' м/с²';$('#nbg2').textContent=(11.19*Math.sqrt(M/R)).toFixed(1)+' км/с';$('#nbg3').textContent=(5.51*M/(R*R*R)).toFixed(2)+' г/см³';$('#nbg4').textContent='V ≈ '+V.toFixed(1);$('#nbg5').textContent=(2898/T).toFixed(0)+' мкм';
+$('#nbg6').textContent='PS1 '+ok(22)+' · Rubin '+ok(24.5)+' · Rubin 10 жыл '+ok(27.5);window.bV=()=>V;window.fixUI&&fixUI();rsx()}
+/* light graph */
+const lc=$('#nlg'),lx=lc.getContext('2d');
+function lgd(){const d=+$('#nls').value,W=lc.width,H=lc.height,X=v=>50+Math.log10(v)/3*(W-80),Y=e=>20+e/12*(H-60);$('#nlv').textContent=d;lx.fillStyle='#03050c';lx.fillRect(0,0,W,H);lx.font='12px system-ui';lx.strokeStyle='#1c2547';lx.fillStyle='#e6e8f3';
+[1,10,100,1000].forEach(v=>{lx.beginPath();lx.moveTo(X(v),20);lx.lineTo(X(v),H-40);lx.stroke();lx.fillText(v+' а.б.',X(v)-16,H-22)});
+for(let e=0;e<=12;e+=2){lx.beginPath();lx.moveTo(50,Y(e));lx.lineTo(W-30,Y(e));lx.stroke();lx.fillText('10^-'+e,6,Y(e)+4)}
+[[4,'#6ee7ff','шағылған жарық ∝ 1/r⁴'],[2,'#ffd36e','жылулық сәулелену ∝ 1/r²']].forEach((c,i)=>{lx.strokeStyle=c[1];lx.lineWidth=2;lx.beginPath();for(let k=0;k<=100;k++){const v=Math.pow(10,k/100*3);k?lx.lineTo(X(v),Y(c[0]*Math.log10(v))):lx.moveTo(X(v),Y(0))}lx.stroke();lx.fillStyle=c[1];lx.fillText('■ '+c[2],W-230,34+i*16);lx.fillStyle=c[1];lx.beginPath();lx.arc(X(d),Y(c[0]*Math.log10(d)),5,0,6.283);lx.fill()});lx.lineWidth=1;
+const f=x=>x.toExponential(1).replace('e+','×10^');$('#nlo').textContent=d+' а.б.: шағылған жарық ↓ '+f(Math.pow(d,4))+' есе, жылулық ↓ '+f(Math.pow(d,2))+' есе (1 а.б.-ге қарағанда)';window.fixUI&&fixUI()}
+$('#nls').oninput=lgd;
+/* Rubin simulation */
+const rc=$('#nrs'),rx=rc.getContext('2d'),RP=[];for(let i=0;i<700;i++){const ra=Math.random()*360,dd=Math.atan(Math.tan(23.44*D)*Math.sin(ra*D))/D+(Math.random()-.5)*30;RP.push([ra,Math.max(-89,Math.min(89,dd))])}
+const dep=t=>24.5+3*Math.log10(1+.9*t);
+function rsx(){const t=+$('#nrt').value,W=rc.width,H=rc.height,X=r=>(1-r/360)*W,Y=d=>(90-d)/180*H,V=window.bV?bV():21,dp=dep(t);$('#nry').textContent=t.toFixed(1);
+rx.fillStyle='#03050c';rx.fillRect(0,0,W,H);rx.fillStyle='rgba(179,136,255,.1)';rx.strokeStyle='rgba(179,136,255,.7)';rx.fillRect(0,Y(5),W,Y(-65)-Y(5));rx.strokeRect(1,Y(5),W-2,Y(-65)-Y(5));
+let f=0,fd=0;RP.forEach(p=>{const inF=p[1]<=5&&p[1]>=-65;let c='#4a5278';if(inF){f++;if(V<dp){c='#8fe3b0';fd++}else c='#ffffff'}rx.fillStyle=c;rx.fillRect(X(p[0]),Y(p[1]),2.5,2.5)});
+$('#nro').textContent='V ≈ '+V.toFixed(1)+' · Rubin тереңдігі '+dp.toFixed(1)+' · Rubin қамтыған үлес '+(f/RP.length*100).toFixed(0)+'% · табылған үлес '+(fd/RP.length*100).toFixed(0)+'%';window.fixUI&&fixUI()}
+$('#nrt').oninput=rsx;let rta=null;$('#nrp').onclick=()=>{sfx.click();cancelAnimationFrame(rta);const t0=performance.now();(function st(t){const y=Math.min(10,(t-t0)/8000*10);$('#nrt').value=y;rsx();if(y<10)rta=requestAnimationFrame(st)})(t0)};
+[bm,br,ba,bd,bt].forEach(x=>x.oninput=bc);bc();lgd();
+/* orbit sound */
+const PB=[.24,.615,1,1.88,11.86,29.4,84,165],PEN=[0,2,4,7,9];let ac2=null,si=null,dr=null,ph=PB.map(()=>0);
+const snap=f=>{const n=Math.round(12*Math.log2(f/110)),o=Math.floor(n/12),m=((n%12)+12)%12,b=PEN.reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a);return 110*Math.pow(2,(o*12+b)/12)};
+function pl(f){const o=ac2.createOscillator(),g=ac2.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.09,ac2.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac2.currentTime+.9);o.connect(g);g.connect(ac2.destination);o.start();o.stop(ac2.currentTime+.95)}
+function snd(on){const b=$('#nsb');if(!on){clearInterval(si);si=null;if(dr){try{dr.stop()}catch(e){}dr=null}b.textContent='Орбиталар әні';return}
+try{ac2=ac2||new(window.AudioContext||window.webkitAudioContext)();if(ac2.resume)ac2.resume();dr=ac2.createOscillator();const g=ac2.createGain();dr.type='sine';dr.frequency.value=55;g.gain.value=.04;dr.connect(g);g.connect(ac2.destination);dr.start()}catch(e){toast('Бұл құрылғыда дыбыс қолжетімсіз');return}
+b.textContent='Тоқтату';si=setInterval(()=>{PB.forEach((T,i)=>{const p0=Math.floor(ph[i]);ph[i]+=1.3/Math.sqrt(T)*.1;if(Math.floor(ph[i])!==p0)pl(snap(880/Math.pow(T,.25)))})},100)}
+$('#nsb').onclick=()=>snd(!si);addEventListener('hashchange',()=>snd(false));
+/* AR */
+let arS=null,arM=null,arH=null;
+function arClose(){$('#ar').style.display='none';if(arM){arM.getTracks().forEach(t=>t.stop());arM=null}if(arH){removeEventListener('deviceorientation',arH);arH=null}}
+$('#narx').onclick=arClose;
+$('#narb').onclick=async()=>{sfx.click();if(!window.mk3d||!window.HB){toast('3D жүктелмеді, AR қолжетімсіз');return}
+$('#ar').style.display='block';$('#narm').textContent='';
+try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+try{arM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('#narvid').srcObject=arM}catch(e){$('#narm').textContent='Камераға рұқсат жоқ: көрініс қара фонмен ашылды. Сайтты бөлек терезеде ашып көріңіз.'}
+if(!arS){arS=mk3d('narv','home',HB,46,1.1)}if(arS){arS.auto=false;arS.z=.6}
+arH=e=>{if(!arS||e.alpha==null)return;arS.th=-e.alpha*D;arS.ph=Math.max(.15,Math.min(2.2,(e.beta||60)*D))};addEventListener('deviceorientation',arH)};
+/* accessibility */
+const A=Object.assign({fs:0,hc:0,lt:0,rm:matchMedia('(prefers-reduced-motion: reduce)').matches?1:0},ld('px_a11y',{}));
+function ap(){const h=document.documentElement;h.classList.toggle('fs1',A.fs===1);h.classList.toggle('fs2',A.fs===2);['hc','lt','rm'].forEach(k=>h.classList.toggle(k,!!A[k]))}ap();
+$('#a11').onclick=()=>{const p=$('#a11p');p.style.display=p.style.display==='block'?'none':'block'};
+$$('#a11p [data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(x==='fm')A.fs=Math.max(0,A.fs-1);else if(x==='fp')A.fs=Math.min(2,A.fs+1);else if(x==='rs'){A.fs=0;A.hc=0;A.lt=0;A.rm=0}else A[x]=A[x]?0:1;ap();sv('px_a11y',A)});
+[['#pm'],['#tts'],['#pdf'],['#a11'],['#pst'],['#snd']].forEach(q=>{const e=$(q[0]);if(e&&e.title)e.setAttribute('aria-label',e.title)});
+['sky','nlg','nrs','ds'].forEach(i=>{const e=$('#'+i);if(e){e.setAttribute('role','img');e.setAttribute('aria-label','Интерактив диаграмма / карта')}});
+/* achievements */
+const AB=[['hit','','Алғашқы ұпай',s=>s.score>0],['s100','','100 ұпай',s=>s.score>=100],['s500','','500 ұпай',s=>s.score>=500],['l3','','3-деңгей',s=>s.lvl>=3],['l5','','5-деңгей',s=>s.lvl>=5],['l8','','8-деңгей',s=>s.lvl>=8],['modes','','Үш режим де',s=>s.modes>=3]];
+let AS=Object.assign({best:0,lvl:1,ach:{},modes:{}},ld('px_ach',{}));
+function ar(){const cur={score:+$('#gs').textContent||0,lvl:+$('#gl').textContent||1,modes:Object.keys(AS.modes).length};AS.best=Math.max(AS.best,cur.score);AS.lvl=Math.max(AS.lvl,cur.lvl);const st={score:AS.best,lvl:AS.lvl,modes:cur.modes};
+AB.forEach(b=>{if(!AS.ach[b[0]]&&b[3](st)){AS.ach[b[0]]=1;toast(''+b[2])}});sv('px_ach',AS);
+$('#achl').innerHTML=AB.map(b=>'<span class="bdg'+(AS.ach[b[0]]?' on':'')+'">'+b[1]+' '+b[2]+'</span>').join('');$('#achb').textContent='Рекорд: '+AS.best+' ұпай · '+AS.lvl+'-деңгей'}
+$$('#gmodes [data-m]').forEach(b=>b.addEventListener('click',()=>{AS.modes[b.dataset.m]=1;ar()}));
+['#gs','#gl'].forEach(q=>new MutationObserver(ar).observe($(q),{childList:true,characterData:true,subtree:true}));ar();
+/* live vote (db) */
+(async()=>{const hideV=()=>{const c=$('#nvt');if(c){c.style.display='none';if(c.previousElementSibling)c.previousElementSibling.style.display='none'}};try{if(!(window.claude&&claude.use)){hideV();return}const db=await claude.use('db'),us=await claude.use('user');if(!db||!us){hideV();return}const id=await us.id();if(!id){hideV();return}
+const col=db.collection('votes');let mine={},rd=1;$('#nvs').textContent='';
+$$('#nvt [data-r]').forEach(b=>b.onclick=()=>{rd=+b.dataset.r;$$('#nvt [data-r]').forEach(x=>x.classList.toggle('alt',x!==b))});
+$$('#nvt [data-v]').forEach(b=>b.onclick=async()=>{try{mine=Object.assign({},mine,{['r'+rd]:b.dataset.v});await col.doc(id).set(mine);sfx.click()}catch(e){toast('Дауыс сақталмады')}});
+col.onSnapshot(sn=>{const all=sn.docs.map(d=>d.data()||{});const me=sn.docs.find(d=>d.id===id);if(me)mine=Object.assign({},me.data());
+$$('#nvt .vrd').forEach(el=>{const r=el.dataset.rd,c={yes:0,no:0,unk:0};all.forEach(v=>{if(c[v['r'+r]]!==undefined)c[v['r'+r]]++});const n=c.yes+c.no+c.unk;el.querySelector('.vn').textContent=n;el.querySelectorAll('.vbr').forEach(row=>{const k=row.dataset.k;row.querySelector('i').style.width=(n?c[k]/n*100:0)+'%';row.querySelector('em').textContent=c[k]})})},()=>{})}catch(e){}})();
+/* references */
+const RF=[['bb16','Batygin, Konstantin and Brown, Michael E.','Evidence for a Distant Giant Planet in the Solar System','The Astronomical Journal',2016,'151, 22','1601.05438','10.3847/0004-6256/151/2/22'],
+['bai16','Bailey, Elizabeth and Batygin, Konstantin and Brown, Michael E.','Solar Obliquity Induced by Planet Nine','The Astronomical Journal',2016,'152, 126','1607.03963','10.3847/0004-6256/152/5/126'],
+['phan25','Phan, Terry Long and Goto, Tomotsugu and others','A Search for Planet Nine with IRAS and AKARI Data','Publications of the Astronomical Society of Australia',2025,'42, e064','2504.17288','10.1017/pasa.2025.10024'],
+['nap21','Napier, K. J. and others','No Evidence for Orbital Clustering in the Extreme Trans-Neptunian Objects','The Planetary Science Journal',2021,'2, 59','2102.05601','10.3847/PSJ/abe53e'],
+['sha17','Shankman, Cory and Kavelaars, J. J. and others','OSSOS. VI. Striking Biases in the Detection of Large Semimajor Axis Trans-Neptunian Objects','The Astronomical Journal',2017,'154, 50','1706.05348','10.3847/1538-3881/aa7aed'],
+['mm16','Madigan, Ann-Marie and McCourt, Michael','A new inclination instability reshapes Keplerian discs into cones: application to the outer Solar system','Monthly Notices of the Royal Astronomical Society: Letters',2016,'457, L89','1509.08920','10.1093/mnrasl/slv203'],
+['st19','Sefilian, Antranik A. and Touma, Jihad R.','Shepherding in a Self-Gravitating Disk of Trans-Neptunian Objects','The Astronomical Journal',2019,'','1804.06859','10.3847/1538-3881/aaf0fc'],
+['su20','Scholtz, Jakub and Unwin, James','What if Planet 9 is a Primordial Black Hole?','Physical Review Letters',2020,'125, 051103','1909.11090','10.1103/PhysRevLett.125.051103']];
+$('#nrf').innerHTML=RF.map(r=>'<div class="rf">'+r[1].replace(/ and /g,', ').replace(', others',' et al.')+' ('+r[4]+'). <i>'+r[2]+'</i>. '+r[3]+(r[5]?' '+r[5]:'')+'. <a href="https://arxiv.org/abs/'+r[6]+'" target="_blank" rel="noopener">arXiv:'+r[6]+'</a> · <a href="https://doi.org/'+r[7]+'" target="_blank" rel="noopener">DOI</a></div>').join('');
+const BIB=RF.map(r=>{const [vol,pg]=r[5]?r[5].split(', '):['',''];return '@article{'+r[0]+',\n  author = {'+r[1]+'},\n  title = {'+r[2]+'},\n  journal = {'+r[3]+'},\n  year = {'+r[4]+'},'+(vol?'\n  volume = {'+vol+'},\n  pages = {'+pg+'},':'')+'\n  eprint = {'+r[6]+'},\n  archivePrefix = {arXiv},\n  doi = {'+r[7]+'}\n}'}).join('\n\n');
+$('#nbc').onclick=async()=>{sfx.click();try{await navigator.clipboard.writeText(BIB);toast('BibTeX көшірілді')}catch(e){const t=document.createElement('textarea');t.value=BIB;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();toast(ok?'BibTeX көшірілді':'Көшіру мүмкін болмады, «.bib жүктеу» батырмасын қолданыңыз')}};
+$('#nbdl').onclick=async()=>{sfx.click();try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl){await dl.save({filename:'planet-x-refs.bib',data:BIB});return}}catch(e){}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([BIB],{type:'text/plain'}));a.download='planet-x-refs.bib';a.click()}catch(e){toast('Жүктеу қолжетімсіз')}};
+/* poster */
+function mkqr(){const u=$('#qu').value.trim(),b=$('#pqr');b.innerHTML='';if(window.QRCode&&u){try{new QRCode(b,{text:u,width:170,height:170,colorDark:'#000000',colorLight:'#ffffff'})}catch(e){}}}
+$('#qu').value=location.href.split('#')[0];$('#qu').placeholder='Жарияланған сілтемені қойыңыз';$('#qu').oninput=mkqr;
+$('#pst').onclick=()=>{sfx.click();$('#poster').style.display='block';document.body.classList.add('poster');mkqr()};
+$('#pcl').onclick=()=>{$('#poster').style.display='none';document.body.classList.remove('poster')};$('#ppr').onclick=()=>{try{print()}catch(e){}};
+})();
+
+/* ===== AI helper, tour, toy model, ETNO table, flashcards, comments, shortcuts, stats ===== */
+(function(){
+const lg=()=>+$('#lg').value,t3=a=>a[lg()];
+/* placeholders */
+const PH=[['Іздеу…','Поиск…','Search…'],['RA, сағ','RA, ч','RA, h'],['Dec, °','Dec, °','Dec, °'],['Сұрағыңыз…','Ваш вопрос…','Your question…']];
+const phu=()=>$$('[data-ph]').forEach(e=>e.placeholder=t3(PH[+e.dataset.ph]));phu();$('#lg').addEventListener('change',phu);
+/* AI helper */
+(async()=>{const note=$('#nam'),btn=$('#nag');let sample=null;try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}
+if(!sample){note.textContent=t3(['Көмекші бұл жерде қолжетімсіз: ол жарияланған сілтеме бойынша, Claude есептік жазбасымен кірген қатысушыларға жұмыс істейді.','Помощник здесь недоступен: он работает по опубликованной ссылке для участников, вошедших в аккаунт Claude.','The helper is unavailable here: it works through the published link for participants signed in to Claude.']);btn.disabled=true;const ai=$('#nai');if(ai){ai.style.display='none';if(ai.previousElementSibling)ai.previousElementSibling.style.display='none'}return}
+note.textContent=t3(['Жауаптар осы сайттың мәтініне сүйенеді. Ол қателесуі мүмкін, маңызды деректерді дереккөзден тексеріңіз.','Ответы опираются на текст этого сайта. Помощник может ошибаться: проверяйте важные данные по источникам.','Answers are based on this site’s text. It can be wrong, so check important facts against the sources.']);
+$$('#nai [data-c]').forEach(b=>b.onclick=()=>{$('#naq').value=b.textContent;btn.click()});
+btn.onclick=async()=>{const q=$('#naq').value.trim();if(!q)return;const facts=[...$$('.page')].map(p=>[...p.querySelectorAll('h1,h2,h3,p,td,th,summary')].filter(e=>!e.closest('#nai')).map(e=>e.textContent.trim()).filter(Boolean).join('\n')).join('\n').slice(0,9000);
+const out=$('#nao');out.textContent='…';btn.disabled=true;
+const prompt='You are the assistant inside a school science presentation about the Planet X / Planet Nine hypothesis. Answer ONLY from the FACTS below. If the answer is not in the facts, say so briefly. Always treat Planet X as an unconfirmed hypothesis. Answer in the language of the question, in at most 6 sentences, plain text.\n\nFACTS:\n'+facts+'\n\nQUESTION: '+q;
+try{const r=await sample(prompt,{modelTier:'quick',onText:({text})=>{out.textContent=text}});out.textContent=r.text}catch(e){out.textContent=t3(['Жауап алынбады: ','Ответ не получен: ','No answer: '])+((e&&(e.message||e.code))||'')}btn.disabled=false}})();
+/* 3D tour */
+const TS=[[7,0,['Күн және ішкі планеталар: Меркурийден Марсқа дейін ~1,5 а.б.','Солнце и внутренние планеты: от Меркурия до Марса ~1,5 а.е.','The Sun and the inner planets: Mercury to Mars within ~1.5 AU']],[13,0,['Юпитер мен Сатурн: 5–10 а.б.','Юпитер и Сатурн: 5–10 а.е.','Jupiter and Saturn: 5–10 AU']],[20,0,['Нептун орбитасы: 30 а.б.','Орбита Нептуна: 30 а.е.','Neptune’s orbit: 30 AU']],[24,0,['Койпер белдеуі: ~30–50 а.б.','Пояс Койпера: ~30–50 а.е.','The Kuiper belt: ~30–50 AU']],[52,0,['Planet X-тің болжамды орбитасы: 300–700 а.б. (иллюстрация)','Предполагаемая орбита Planet X: 300–700 а.е. (иллюстрация)','The predicted Planet X orbit: 300–700 AU (illustration)']],[13,1,['Planet X (болжам): тікелей суретпен әзірге расталмаған','Planet X (гипотеза): пока не подтверждена прямым снимком','Planet X (hypothesis): not yet confirmed by a direct image']]];
+let tiv=null,tcap=null;
+function tourStop(i){if(!window.S1)return;const s=TS[i];S1.dd=s[0];S1.fol=!!s[1];S1.auto=true;tcap.textContent=t3(s[2])}
+function tourEnd(){clearInterval(tiv);tiv=null;if(window.S1){S1.dd=0;S1.fol=false}if(tcap){tcap.remove();tcap=null}$('#ntb').textContent=t3(['Экскурсия','Экскурсия','Tour'])}
+$('#ntb').onclick=()=>{sfx.click();if(tiv){tourEnd();return}if(!window.S1){toast(t3(['3D жүктелмеді, экскурсия қолжетімсіз','3D не загрузилось, экскурсия недоступна','3D failed to load, tour unavailable']));return}
+tcap=document.createElement('div');tcap.className='tcap';$('#s3d').appendChild(tcap);let i=0;tourStop(0);$('#ntb').textContent='';tiv=setInterval(()=>{i++;if(i>=TS.length){tourEnd();return}tourStop(i)},5500)};
+addEventListener('hashchange',()=>{if(tiv)tourEnd()});
+/* toy confinement model */
+const mc=$('#nsm'),mx=mc.getContext('2d'),NP=[];let mon=1,WX=Math.PI*.75,lt0=0;
+function mreset(){NP.length=0;for(let i=0;i<36;i++)NP.push({a:250+Math.random()*450,e:.6+Math.random()*.28,d:Math.random()*6.283,r:(Math.random()-.5)*.9})}mreset();
+function mlab(){$('#nsx').textContent=mon?t3(['Planet X: ҚОСУЛЫ','Planet X: ВКЛ','Planet X: ON']):t3(['Planet X: ӨШІРУЛІ','Planet X: ВЫКЛ','Planet X: OFF'])}mlab();
+$('#nsx').onclick=()=>{mon^=1;mlab();sfx.click()};$('#nsr').onclick=()=>{mreset();sfx.click()};$('#lg').addEventListener('change',mlab);
+function ellp(a,e,w,col,dash,lw){const s=.15,cx=mc.width*.42,cy=mc.height/2,b=a*Math.sqrt(1-e*e);mx.strokeStyle=col;mx.lineWidth=lw;mx.setLineDash(dash?[6,5]:[]);mx.beginPath();for(let k=0;k<=120;k++){const E=k/120*6.2832,x=a*(Math.cos(E)-e),y=b*Math.sin(E),xr=x*Math.cos(w)-y*Math.sin(w),yr=x*Math.sin(w)+y*Math.cos(w);const px=cx+xr*s,py=cy-yr*s;k?mx.lineTo(px,py):mx.moveTo(px,py)}mx.stroke();mx.setLineDash([])}
+function mdraw(t){requestAnimationFrame(mdraw);if(cur!=='evidence')return;const dt=Math.min(.05,(t-lt0)/1000);lt0=t;
+NP.forEach(p=>{p.d+=(p.r-(mon?Math.sin(p.d):0))*dt*1.2});
+mx.fillStyle='#03050c';mx.fillRect(0,0,mc.width,mc.height);mx.fillStyle='#ffffff';mx.beginPath();mx.arc(mc.width*.42,mc.height/2,4,0,6.283);mx.fill();
+NP.forEach(p=>ellp(p.a,p.e,WX+Math.PI+p.d,'rgba(255,255,255,.55)',false,1));ellp(500,.25,WX,'#ffffff',true,2);
+let cx=0,sy=0;NP.forEach(p=>{cx+=Math.cos(p.d);sy+=Math.sin(p.d)});const R=Math.hypot(cx,sy)/NP.length;
+$('#nso').textContent=t3(['Кластерлеу индексі R = ','Индекс кластеризации R = ','Clustering index R = '])+R.toFixed(2)}
+requestAnimationFrame(mdraw);
+/* ETNO table */
+const net=$('#netab'),rows=[...net.querySelectorAll('tr')].slice(1);rows.forEach((r,i)=>r.dataset.i=i);
+const num=s=>parseFloat(s.replace(',','.').replace(/\s/g,''))||0;let sd=1,sc0=-1;
+const ned=document.createElement('p');ned.id='ned';ned.className='mu';ned.style.marginTop='8px';net.parentNode.appendChild(ned);
+net.querySelectorAll('th').forEach((th,ci)=>th.addEventListener('click',()=>{if(ci===0)return;sd=sc0===ci?-sd:1;sc0=ci;const tb=rows.slice().sort((a,b)=>sd*(num(a.cells[ci].textContent)-num(b.cells[ci].textContent)));tb.forEach(r=>net.appendChild(r))}));
+function sel(r){rows.forEach(x=>x.classList.toggle('sel',x===r));const c=[...r.cells].map(x=>x.textContent.trim()),a=num(c[1]),q=num(c[2]),Q=num(c[3]);ned.textContent=c[0]+': a = '+a+' а.б., q = '+q+' а.б., Q = '+Q+' а.б., e = '+((Q-q)/(Q+q)).toFixed(2)+', i = '+c[4]+'° · T ≈ '+Math.round(Math.pow(a,1.5)).toLocaleString('en')+' жыл';window.fixUI&&fixUI();if(window.S2&&S2.hl)S2.hl(+r.dataset.i)}
+rows.forEach(r=>r.addEventListener('click',()=>sel(r)));
+$('#nef').addEventListener('input',e=>{const v=e.target.value.toLowerCase();rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')});
+/* sky points */
+window.MP=[];$('#nsa').onclick=()=>{const ra=parseFloat($('#nsr1').value.replace(',','.')),de=parseFloat($('#nsd1').value.replace(',','.'));if(isNaN(ra)||isNaN(de)||ra<0||ra>=24||de<-90||de>90){toast(t3(['RA 0–24 сағ, Dec −90…+90° аралығында болуы керек','RA должно быть 0–24 ч, Dec от −90 до +90°','RA must be 0–24 h and Dec between −90 and +90°']));return}MP.push([ra,de]);sfx.click();if(cur==='search'&&window.drawSkyX)drawSkyX()};
+$('#nsc').onclick=()=>{MP.length=0;if(window.drawSkyX)drawSkyX()};
+/* flashcards */
+let deck=[],fi=0,side=0;
+function fdeck(){deck=[...$$('.qa details')].map(d=>[d.querySelector('summary').textContent.trim(),d.querySelector('p').textContent.trim()]);if(lg()===0&&window.GLX)Object.keys(GLX).forEach(k=>deck.push([k+' — ?',GLX[k]]));if(fi>=deck.length)fi=0}
+function fshow(){if(!deck.length)fdeck();const c=deck[fi];$('#nfq').textContent=c?c[side]:'';$('#nfq').style.color=side?'#ffffff':'#fff';$('#nfc2').textContent=(fi+1)+' / '+deck.length}
+const fflip=()=>{side^=1;fshow()};$('#nfq').onclick=fflip;$('#nff').onclick=fflip;$('#nfq').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();fflip()}});
+$('#nfn').onclick=()=>{fi=(fi+1)%Math.max(1,deck.length);side=0;fshow()};$('#nfs').onclick=()=>{fdeck();for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}fi=0;side=0;fshow();sfx.click()};
+$('#lg').addEventListener('change',()=>{fdeck();side=0;fshow()});addEventListener('hashchange',()=>{if(cur==='game'){fdeck();fshow()}});fdeck();fshow();
+/* comments */
+(async()=>{let cm=null;try{cm=window.claude&&claude.use?await claude.use('comments'):null}catch(e){}if(!cm)return;const b=$('#ncm');b.style.display='';let on=0;b.onclick=()=>{on^=1;toast(on?t3(['Пікір режимі: абзацты немесе блокты басыңыз','Режим комментариев: нажмите на абзац или блок','Comment mode: click a paragraph or block']):'');document.body.style.cursor=on?'crosshair':''};
+document.addEventListener('click',e=>{if(!on)return;const el=e.target.closest('p,h1,h2,h3,td,summary,.card');if(!el||el.closest('#nkb,#nrep,#poster'))return;e.preventDefault();e.stopPropagation();on=0;document.body.style.cursor='';cm.openComposer({element:el}).catch(()=>{})},true)})();
+/* shortcuts */
+const KB=[['← / → — бет алмастыру','← / → — смена страницы','← / → — switch page'],['1–7 — тікелей бетке өту','1–7 — переход к странице','1–7 — jump to a page'],['F — презентация, N — жазбалар, Esc — шығу','F — презентация, N — заметки, Esc — выход','F — presentation, N — notes, Esc — exit'],['3D: көрсеткілер — айналдыру, + / − — масштаб, бос орын — автоайналу','3D: стрелки — вращение, + / − — масштаб, пробел — автовращение','3D: arrows rotate, + / − zoom, space toggles auto-rotate'],['? — осы анықтама','? — эта справка','? — this help']];
+function kbh(on){const k=$('#nkb');k.style.display=on?'flex':'none';if(on)$('#nkbc').innerHTML='<h3>Пернелер</h3>'+KB.map(l=>'<p>'+t3(l)+'</p>').join('')+'<div class="tb"><button class="btn" id="nkbx">✕</button></div>',$('#nkbx').onclick=()=>kbh(0)}
+$('#nkh').onclick=()=>kbh($('#nkb').style.display!=='flex');$('#nkb').onclick=e=>{if(e.target.id==='nkb')kbh(0)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-7]$/.test(e.key))location.hash='#'+names[+e.key-1];else if(e.key==='?')kbh($('#nkb').style.display!=='flex');else if(e.key==='Escape')kbh(0)});
+/* defence stats */
+let PT={},lp=cur,l0=performance.now();const tk=()=>{const n=performance.now();PT[lp]=(PT[lp]||0)+(n-l0);l0=n;lp=cur};
+addEventListener('hashchange',tk);
+new MutationObserver(()=>{const p=document.body.classList.contains('pres');if(p&&!PT.__on){PT={__on:1};lp=cur;l0=performance.now()}else if(!p&&PT.__on){tk();const e=Object.keys(PT).filter(k=>k!=='__on'),f=ms=>String(ms/60000|0).padStart(2,'0')+':'+String((ms/1000|0)%60).padStart(2,'0');let tot=0;
+$('#nrept').innerHTML='<table>'+e.map(k=>{tot+=PT[k];const a=document.querySelector('nav a[href="#'+k+'"]');return '<tr><td>'+(a?a.textContent:k)+'</td><td>'+f(PT[k])+'</td></tr>'}).join('')+'<tr><td><b>Σ</b></td><td><b>'+f(tot)+'</b></td></tr></table>';$('#nrep').style.display='flex';PT={}}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+$('#nrepx').onclick=()=>$('#nrep').style.display='none';
+})();
+</script></body></html>
